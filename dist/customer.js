@@ -328,6 +328,19 @@
   status.textContent=stale?'Stock updates are temporarily delayed. Checkout will resume when stock is verified.':'';
   if(changed&&!document.querySelector('#bagPage form'))window.niviCatalogReady?.();
  };
+ async function retryStock(){
+  for(const delay of [1500,3000,6000]){
+   await new Promise(resolve=>setTimeout(resolve,delay));
+   try{
+    const fresh=await api('catalog');
+    if(!fresh.stale&&Array.isArray(fresh.catalogue)){
+     window.niviUseCatalogue(fresh.catalogue,fresh);
+     window.niviCatalogueStatus(false);
+     return;
+    }
+   }catch{}
+  }
+ }
  async function init(){
   const loading=$('niviCatalogLoading'),grid=$('grid');
   if(loading){loading.hidden=false;grid?.setAttribute('aria-busy','true')}
@@ -340,6 +353,9 @@
    }
    window.niviCatalogueStatus(failedUpdate);
    if(cfg.customerGoogleClientId||cfg.guestTestCheckout)try{customer=await api('customer/session');if(!customer.guest)setNav()}catch{}
+   if(failedUpdate&&cfg.catalogMode==='zoho-books'&&cfg.checkoutMode==='test'){
+    void retryStock();
+   }
   }catch{}
   finally{if(loading)loading.hidden=true;grid?.removeAttribute('aria-busy');window.niviCatalogReady?.()}
  }
