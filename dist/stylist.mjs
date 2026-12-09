@@ -59,7 +59,7 @@ async function drawLooks(tone,focus=true){
  setStatus('Full-length photo accepted. Here are your styling suggestions.');
  const list=rankSarees(shop,tone,$('occasion').value,$('colourDirection').value);
  const date=typeof CATALOG_SNAPSHOT==='string'?CATALOG_SNAPSHOT.slice(0,10):'the latest preview import';
- $('stockLabel').textContent=(booksMode?(usingSavedStock?'Showing last checked availability. ':'Stock checked for these recommendations. '):('Stock snapshot from brandnivi.com, '+date+'. '))+'Availability can change. Accessories are styling illustrations, not products sold by Nivi.';
+ $('stockLabel').textContent=(booksMode?(usingSavedStock?'Showing last checked availability. ':'Stock checked for these recommendations. '):('Saved catalogue availability, '+date+'. '))+'Availability can change. Accessories are styling illustrations, not products sold by Nivi.';
  for(const look of list){
   const {p,why,accessories}=look;
   const card=el('article','','look'),fallback=()=>el('span','Photo coming soon','look-saree product-photo-missing');

@@ -55,7 +55,8 @@ const ledger={
 };
 const hasBooks=['ZOHO_ORG_ID','ZOHO_CLIENT_ID','ZOHO_CLIENT_SECRET','ZOHO_REFRESH_TOKEN'].every(k=>env[k]);
 const zoho=hasBooks?createZoho(env):null;
-const isTestOrg=!!zoho&&zoho.organizationId!=='60097612128'&&!!env.ZOHO_TEST_ORG_ID&&zoho.organizationId===env.ZOHO_TEST_ORG_ID;
+const isCompanyOrg=zoho?.organizationId==='60097612128';
+const isTestOrg=!!zoho&&!isCompanyOrg&&!!env.ZOHO_TEST_ORG_ID&&zoho.organizationId===env.ZOHO_TEST_ORG_ID;
 const ownerInvoiceAlert=isTestOrg?createOwnerInvoiceAlert({url:env.NIVI_OWNER_INVOICE_WEBHOOK_URL,token:env.NIVI_OWNER_INVOICE_WEBHOOK_TOKEN,organizationId:zoho.organizationId,ledger}):null;
 async function notifyOwner(receipt){
  try{await ownerInvoiceAlert?.(receipt)}catch{console.warn('Owner invoice webhook delivery needs review.')}
@@ -90,8 +91,8 @@ async function activeProduct(id,force=false){
 const editorial=books?storeContent(join(statePath,'store-editorial',zoho.organizationId),state):null;
 const shipmentTracking=zoho?createShipmentTracking(statePath,zoho.organizationId,state):null;
 const profiles=createCustomerProfiles(statePath,(zoho?.organizationId||'preview')+':'+googleClientId,state);
-const localDelivery=isTestOrg||zoho?.organizationId==='60097612128';
-const allowProductWrites=isTestOrg||(zoho?.organizationId==='60097612128'&&env.NIVI_A4_PRODUCT_WRITES==='true');
+const localDelivery=isTestOrg||isCompanyOrg;
+const allowProductWrites=isTestOrg||(isCompanyOrg&&env.NIVI_A4_PRODUCT_WRITES==='true');
 const admin=googleClientId&&zoho&&env.ADMIN_EMAILS&&env.SESSION_SECRET?createAdminHandler({
  siteOrigin:origin,googleClientId,adminEmails:env.ADMIN_EMAILS.split(','),
  adminSubjects:JSON.parse(env.ADMIN_SUBJECTS_JSON||'{}'),sessionSecret:env.SESSION_SECRET,
@@ -111,7 +112,7 @@ const freshCatalogue=async()=>{
 async function catalogueProducts(rows){
  images.record(rows);
  const products=rows.map(({imageVersion,...row})=>{
-  const card=photoBySku.get(String(row.sku).toUpperCase());
+  const card=isCompanyOrg?null:photoBySku.get(String(row.sku).toUpperCase());
   return {...row,pricePaise:row.price,zohoItemId:row.id,image:imageVersion?'/api/nivi/catalog/images/'+row.id+'?v='+imageVersion:card?.image||'nivi-mark.svg',photoFallback:card?.image||null,slug:card?.slug||null};
  });
  return intents?intents.availability(products):products;
@@ -288,7 +289,8 @@ async function route(req,ip){
  }
  if(m==='GET'&&p==='/api/nivi/customer/orders'){
   if(!s)return json({error:'Sign in first.'},401);
-  const items=await getReceipts(s.sub);
+  const receipts=await getReceipts(s.sub);
+  const items=isCompanyOrg?receipts.filter(item=>item.booksOrgId===zoho.organizationId):receipts;
   if(books){
    const groups=new Map();
    for(const item of items){
@@ -340,6 +342,11 @@ async function serve(pathname,method,out){
  if(method!=='GET'&&method!=='HEAD'){out.writeHead(405);out.end();return}
  const name=pathname==='/'?'index.html':decodeURIComponent(pathname).slice(1);
  if(!name||name.split('/').some(p=>!p||p.startsWith('.')||p.includes('\\')||p.includes('\0'))){out.writeHead(404);out.end();return}
+ if(isCompanyOrg&&name==='catalog.js'){
+  out.writeHead(200,{'content-type':media.js,'cache-control':'no-store','x-content-type-options':'nosniff'});
+  out.end(method==='HEAD'?undefined:'const CATALOG = [];');
+  return;
+ }
  const file=resolve(root,name);if(!file.startsWith(resolve(root)+sep)){out.writeHead(404);out.end();return}
  let info;try{info=await stat(file)}catch{}
  if(!info?.isFile()){out.writeHead(404);out.end('Not found');return}

@@ -66,7 +66,6 @@ function renderProduct(ready=false){
  const about=el('section','','nivi-product-description');
  const description=typeof p.description==='string'&&p.description.trim()!==p.name.trim()?p.description.trim():'';
  about.append(el('h2','About this saree'),el('p',description||'Additional product details have not been listed yet.'));detail.append(about);
- if(p.slug)detail.append(link('View on the live Brand Nivi store',original(p),'nivi-text-link'));
  grid.append(media,detail);main.replaceChildren(grid);main.hidden=false;loading.hidden=true;sync();syncSave();counts();
 }
 window.niviCatalogReady=()=>{if(productPage)renderProduct(true);if($('bagPage'))showBag();};
@@ -87,7 +86,6 @@ const photo=(p,alt=p.name)=>{
  const i=el('img');i.alt=alt;i.loading='lazy';i.decoding='async';i.width=480;i.height=600;
  i.addEventListener('error',()=>i.replaceWith(missingPhoto()),{once:true});i.src=p.image;return i;
 };
-const original=p=>'https://brandnivi.com/products/'+p.slug;
 let onlySaved=document.body.dataset.niviPage==='saved',noticeTimer;
 function notice(message){$('notice').textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',2300)}
 function counts(){const numSaved=[...saved].filter(id=>byId.has(id)).length,numBag=[...bag].reduce((sum,[id,n])=>sum+(byId.has(id)?n:0),0);$('savedCount').textContent=numSaved;$('bagCount').textContent=numBag;$('saved').setAttribute('aria-label','Saved sarees, '+numSaved);$('bag').setAttribute('aria-label','Shopping bag, '+numBag+' items')}
@@ -128,6 +126,10 @@ function renderEditorial(){
  const fabrics=$('fabricTiles'),featured=$('featuredTiles'),featureSection=$('featured');
  if(!fabrics||!featured||!featureSection)return;
  const live=window.NIVI_CATALOG_MODE==='zoho-books';
+ const hero=$('heroPhoto');
+ const lead=all.find(p=>p.image&&p.image!=='nivi-mark.svg'&&(!live||p.stock>0))
+   ||all.find(p=>p.image&&p.image!=='nivi-mark.svg');
+ if(hero&&lead){hero.src=lead.image;hero.alt=lead.name;}
  const orderedFabrics=filterMaterials;
  const byFabric=new Map();
  for(const row of all){
