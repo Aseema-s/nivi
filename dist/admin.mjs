@@ -698,7 +698,7 @@ function productsView(){
    if(!live)remember('products',products);
    if(live&&saved){notifyCatalogueChange();try{
     const current=await api('catalog');
-    if(current.mode!=='zoho-books'||!Array.isArray(current.catalogue))throw Error('Catalogue unavailable');
+    if(current.mode!=='zoho-books'||current.stale||!Array.isArray(current.catalogue))throw Error('Catalogue unavailable');
     products=current.catalogue;catalogUnavailable=false;await reloadProductDetails();detailsUnavailable=false;const fetched=new Set(products.map(row=>String(row.sku).toUpperCase()));
     verified=pending.filter(p=>p.state.startsWith('Saved')).every(p=>fetched.has(p.sku.trim().toUpperCase()));
    }catch{verified=false}}

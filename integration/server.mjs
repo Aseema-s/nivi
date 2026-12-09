@@ -90,11 +90,12 @@ async function activeProduct(id,force=false){
 const editorial=books?storeContent(join(statePath,'store-editorial',zoho.organizationId),state):null;
 const shipmentTracking=zoho?createShipmentTracking(statePath,zoho.organizationId,state):null;
 const profiles=createCustomerProfiles(statePath,(zoho?.organizationId||'preview')+':'+googleClientId,state);
+const localDelivery=isTestOrg||zoho?.organizationId==='60097612128';
 const allowProductWrites=isTestOrg||(zoho?.organizationId==='60097612128'&&env.NIVI_A4_PRODUCT_WRITES==='true');
 const admin=googleClientId&&zoho&&env.ADMIN_EMAILS&&env.SESSION_SECRET?createAdminHandler({
  siteOrigin:origin,googleClientId,adminEmails:env.ADMIN_EMAILS.split(','),
  adminSubjects:JSON.parse(env.ADMIN_SUBJECTS_JSON||'{}'),sessionSecret:env.SESSION_SECRET,
- verifyGoogle,zoho,allowBooksWrites:isTestOrg,allowProductWrites,shipmentTracking,localDelivery:zoho.organizationId==='60097612128',gallery,galleryWrites,activeProduct,onProductSaved:()=>catalogueCache.invalidate(),editorial,testPayments:listStaffTestPayments,
+ verifyGoogle,zoho,allowBooksWrites:isTestOrg,allowProductWrites,shipmentTracking,localDelivery,gallery,galleryWrites,activeProduct,onProductSaved:()=>catalogueCache.invalidate(),editorial,testPayments:listStaffTestPayments,
  readiness:async()=>{
   let catalogue='unavailable';try{catalogue=(await catalogueCache.read()).stale?'stale':'ready'}catch{}
   return {tenant:zoho.organizationId==='60097612128'?'a4':isTestOrg?'isolated-test':'other',catalogue,checkout:checkout?'test':'off',booksSync:!!checkout&&syncedPay,webhook:webhookReady,
