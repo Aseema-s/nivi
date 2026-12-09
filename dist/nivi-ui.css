@@ -1,0 +1,96 @@
+/* Shared storefront and staff surfaces. Keep native select semantics. */
+:root{--nivi-ui-ink:#19392d;--nivi-ui-green:#154333;--nivi-ui-sage:#e8eee2;--nivi-ui-line:#9eaf9a;--nivi-ui-gold:#e7ce97}
+body select:not([multiple]){
+ appearance:none;min-width:0;min-height:2.7rem;padding:.58rem 2.25rem .58rem .8rem;
+ border:1px solid var(--nivi-ui-line);border-radius:.7rem;color:var(--nivi-ui-ink);
+ background:#edf1e7 url("chevron.svg") right .78rem center / .9rem no-repeat;
+ font:inherit;font-weight:600;cursor:pointer;color-scheme:light;
+}
+body select:not([multiple]):hover{background-color:#e4ecdd;border-color:#718b71}
+body select:not([multiple]):disabled{cursor:not-allowed;opacity:.65}
+body select option{color:var(--nivi-ui-ink);background:#edf1e7}
+@supports (appearance:base-select) and selector(select::picker(select)){
+ body select:not([multiple]),body select:not([multiple])::picker(select){appearance:base-select}
+ body select:not([multiple]){padding-inline-end:.8rem;background-image:none;align-items:center}
+ body select:not([multiple])::picker-icon{content:"";width:.9rem;height:.9rem;flex:none;background:url("chevron.svg") center/contain no-repeat}
+ body select:not([multiple])::picker(select){
+  margin-block:.35rem;max-block-size:min(20rem,56dvh);max-inline-size:min(32rem,calc(100vw - 1.5rem));
+  overflow:auto;padding:.28rem;border:1px solid #adbd9b;border-radius:.8rem;
+  background:#edf1e7;color:var(--nivi-ui-ink);box-shadow:0 12px 35px #0e35262e
+ }
+ body select:not([multiple]) option{min-block-size:2.35rem;padding:.4rem .55rem;border-radius:.45rem;gap:.45rem;white-space:normal;overflow-wrap:anywhere}
+ body select:not([multiple]) option:checked{background:#d7e4d2;color:#153a2c}
+ body select:not([multiple]) option:is(:hover,:focus-visible){background:#cddfc9;color:#173b2d}
+ body select:not([multiple]) option::checkmark{color:#2a5c42}
+}
+.bar nav,.bar .actions{gap:clamp(.22rem,1vw,.75rem)}
+.bar nav a,.bar .actions>a,.bar .actions>button,.store-footer-access a,.nivi-account-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:.26rem;
+ padding:.37rem .55rem;min-height:2.25rem;border:1px solid transparent;border-radius:.52rem;
+ text-decoration:none;white-space:nowrap
+}
+.bar nav a:hover,.bar .actions>a:hover,.bar .actions>button:hover,.bar nav a:focus-visible,.bar .actions>a:focus-visible{
+ background:#dfe8da;border-color:#b5c6af;text-decoration:none;color:#173c2d
+}
+.bar .actions #accountLink{background:#e4ebdf;border-color:#bacbb7;color:#234a37;font-weight:680;display:block}
+.bar .actions #accountLink:hover{background:#d8e7d5}
+.bar .actions .staff-link{border:1px solid transparent}
+.store-footer-access{gap:.55rem}
+.store-footer-access a{border-color:#a1b79a55;color:#f8edcc;font-size:.85rem}
+.store-footer-access a:hover{background:#e3ca8d22;border-color:#d4bd83;text-decoration:none}
+.hero .hero-actions .subtle,.nivi-account-link{
+ border:1px solid #a5b89b;border-radius:.52rem;text-decoration:none;padding:.45rem .7rem
+}
+.hero .hero-actions .subtle{border-color:#e9d39b7d;background:#fff4c013}
+.hero .hero-actions .subtle:hover{background:#fff4c031}
+.nivi-account-link:hover{background:#e1ead8}
+.sidebar nav>a:hover{border-color:#d4bd835e;background:#d4bd831b}
+.side-bottom a,.side-bottom button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:2.15rem;border:1px solid #b6c59655;
+ border-radius:.52rem;padding:.32rem .58rem;text-decoration:none
+}
+.side-bottom a:hover,.side-bottom button:hover{background:#e3ca8d22;border-color:#d4bd83}
+.signin{background:radial-gradient(ellipse at 25% 22%,#30694e,#153f30 45%,#0b2b23 82%)}
+.signin .signin-card{
+ width:min(100%,27rem);padding:clamp(1.55rem,5vw,2.6rem);
+ background:#123c30;border:1px solid #a98d5269;border-radius:1.2rem;
+ box-shadow:0 24px 80px #051d17aa,inset 0 1px #e9d39b24
+}
+.signin-card>img{display:block;width:3.75rem;height:3.75rem;margin:0 auto .8rem}
+.signin-card .kicker{margin:0 0 .4rem;color:#e8ce94}
+.signin-card h1{margin:0 0 .62rem;font-size:clamp(2rem,6vw,3rem)}
+.signin-card>p:not(.kicker){margin:.25rem 0 1rem}
+.signin .signin-back{
+ display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.3rem;
+ border-radius:.55rem;padding:.32rem .68rem;color:#f3dfac;border:1px solid #d5bd805e;text-decoration:none
+}
+.signin .signin-back:hover{background:#e7ce9730;border-color:#e7ce97a3}
+.signin-card #connectionNote:empty{display:none}
+.signin-card #connectionNote:not(:empty){margin:.8rem auto;max-width:30ch}
+.nivi-google{display:grid;justify-items:center;width:100%;min-width:0}
+.nivi-google:empty{display:none}
+.nivi-account-banner{min-height:0;padding-block:1.4rem}
+.nivi-account-banner .eyebrow{margin-bottom:.45rem}
+.nivi-account-banner h2{margin-bottom:.35rem}
+#panel:has(.nivi-auth){width:min(93%,28rem)}
+#panel:has(.nivi-auth) .nivi-account-banner{background-color:#143b30}
+.nivi-account-content .nivi-auth{padding:.1rem 0;text-align:center}
+.nivi-auth .checkout-status:empty{display:none}
+.nivi-auth .checkout-status:not(:empty){margin:.8rem 0 0}
+@media(max-width:950px){
+ .bar{grid-template-columns:auto minmax(0,1fr)}
+ .bar nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap}
+ .bar .actions{grid-column:2;grid-row:1}
+}
+@media(max-width:700px){.bar .actions .staff-link{display:none}}
+@media(max-width:645px){.side-bottom{gap:.3rem}.side-bottom a,.side-bottom button{padding:.27rem .44rem}}
+@media(max-width:560px){
+ html{scroll-padding-top:8rem}
+ .bar nav a,.bar .actions>a,.bar .actions>button{padding-inline:.35rem}
+ .bar .actions{gap:.08rem}
+ .bar nav{font-size:.8rem}
+}
+@media(forced-colors:active){body select:not([multiple]),body select:not([multiple])::picker(select){appearance:auto;background-image:none}}
+
+/* Narrow collection filters */
+@media (max-width:760px){.collection .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.collection .controls label:first-child{grid-column:1/-1}}

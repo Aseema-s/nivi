@@ -1,0 +1,18 @@
+.checkout-draft{display:flex;align-items:center;gap:.52rem;margin:.15rem 0 .9rem}.checkout-draft input{width:auto;min-width:1rem;min-height:1rem;accent-color:#344e41}.commerce-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.checkout-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-bottom:1rem}.checkout-fields .address-wide{grid-column:1/-1}.checkout-fields textarea{font:inherit;border:1px solid #82988d;border-radius:4px;padding:.55rem;resize:vertical;background:#fffdf6}.checkout-help{background:#a3b18a55;border-left:4px solid #588157;padding:.55rem .75rem;font-size:.9rem}.checkout-status{min-height:1rem;color:#253a2c;font-size:.9rem}.checkout-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}.checkout-actions .add{display:inline-block}.order-history-row{border-bottom:1px solid #a3b18a;padding:.65rem 0;overflow-wrap:anywhere}.actions #accountLink{max-width:8rem;text-overflow:ellipsis;overflow:hidden}@media(max-width:560px){.bar .brand{font-size:1.65rem}.actions{gap:.5rem}.actions #accountLink{max-width:4.5rem}.checkout-fields{grid-template-columns:1fr}.checkout-fields .address-wide{grid-column:auto}}@media(max-width:340px){.actions{gap:.25rem}.bar .brand{font-size:1.5rem}}
+
+.nivi-account-content .nivi-profile-hello{overflow-wrap:anywhere;color:#344e41;margin-block:.1rem .8rem}
+.nivi-account-content .nivi-profile-hello p{margin:.2rem 0 0}
+.nivi-account-content .nivi-account-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.nivi-account-content .nivi-account-actions button{flex:0 1 auto;margin:0}
+.nivi-profile-box{margin-block:1.1rem;padding:clamp(.85rem,3vw,1.25rem);border:1px solid #c3c9b4;border-radius:.8rem;background:#faf8ef}
+.nivi-profile-box h3{color:#344e41;margin:0 0 .4rem;font-family:Georgia,serif;font-size:1.3rem}
+.nivi-profile-box .checkout-fields{margin-block:.75rem;gap:.75rem}
+.nivi-profile-box :is(input,select,textarea){max-width:100%;min-width:0;color:#213a2c;background:#fffdf7}
+.nivi-profile-box label{min-width:0}
+.nivi-order-progress{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .45rem;margin:.75rem 0}
+.nivi-order-progress li,.nivi-tracking-status{font-size:.78rem;color:#4d5d50;border:1px solid #c4cbbb;border-radius:2rem;padding:.32rem .58rem}
+.nivi-order-progress li[data-complete]{background:#e5eadc;color:#344e41}
+.nivi-order-progress li[aria-current]{color:#fffdf4;background:#344e41;border-color:#344e41;font-weight:700}
+.nivi-courier-card{margin:.75rem 0;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;background:#f5f4e9;border:1px solid #c8cfb7;border-radius:.6rem;padding:.75rem}
+.nivi-courier-card code{overflow-wrap:anywhere;max-width:100%;user-select:all}
+.nivi-courier-barcode{max-width:100%;max-height:14rem;object-fit:contain;display:block;border-radius:.3rem;background:#fff}

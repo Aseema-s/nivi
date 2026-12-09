@@ -1,0 +1,79 @@
+/* Nivi's pallu: decorative cloth behind the dashboard, never above controls. */
+.nivi-pallu-hero,.nivi-account-banner {
+ position:relative;isolation:isolate;overflow:hidden;
+ color:#fbefd4;background:
+ radial-gradient(ellipse at 86% 58%,#477558 0%,#214c3b 44%,#10372b 75%,#102e25 100%);
+}
+.nivi-pallu-hero {
+ min-height:clamp(10.5rem,24vw,16rem);display:grid;align-items:center;
+ margin:0 0 clamp(1rem,2.5vw,1.65rem);padding:clamp(1.3rem,4vw,3rem);
+ border:1px solid #b0915c;border-radius:1rem;
+ box-shadow:0 14px 32px #183c2918,inset 0 0 0 5px #e8c58312;
+}
+.nivi-pallu-hero::before,.nivi-account-banner::before {
+ content:"";position:absolute;z-index:-2;inset:-28% -6% -27% 21%;
+ pointer-events:none;background:url("nivi-pallu.svg") right center / contain no-repeat;
+ opacity:1;transform:translate3d(2%,0,0) rotate(-5deg);transform-origin:74% 48%;
+ animation:nivi-pallu-arrive 4.7s cubic-bezier(.21,.62,.24,.99) both;
+}
+.nivi-pallu-hero::after,.nivi-account-banner::after {
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#113329fa 0%,#113329e8 28%,#1133293b 56%,transparent 83%);
+}
+@keyframes nivi-pallu-arrive {
+ 0%{transform:translate3d(28%,12%,0) rotate(13deg) scale(.98)}
+ 38%{transform:translate3d(-3%,-4%,0) rotate(-9deg) scale(1.045)}
+ 70%{transform:translate3d(3%,3%,0) rotate(-2deg) scale(1.02)}
+ 100%{transform:translate3d(2%,0,0) rotate(-5deg)}
+}
+.nivi-pallu-copy{max-width:27rem}
+.nivi-pallu-hero .kicker{margin:0 0 .55rem;color:#edce8b}
+.nivi-pallu-hero h1{margin:0;color:#fff5dc}
+.nivi-pallu-hero .intro{margin:.65rem 0 0;color:#ffefd1;max-width:28ch}
+.nivi-account-banner::before{inset:-55% -9% -35% 25%;background-size:contain}
+.nivi-account-banner::after{background:linear-gradient(90deg,#103329fa 0%,#103329ee 35%,#1033293b 72%,transparent)}
+.nivi-account-banner h2{color:#fff5dc}
+.nivi-account-banner .eyebrow{color:#edd091}
+.workspace .stat{border-top-color:#b89557;box-shadow:0 5px 16px #14382a0b}
+.workspace .panels .card{border-radius:.8rem}
+.nivi-zari,.hero .primary,.hero .hero-actions .subtle,.workspace .solid,
+#panel .checkout-actions .add,.stylist #checkPhoto,.card-info .add {
+ position:relative;isolation:isolate;border-radius:.65rem;
+}
+.nivi-zari::after,.hero .primary::after,.hero .hero-actions .subtle::after,
+.workspace .solid::after,#panel .checkout-actions .add::after,.stylist #checkPhoto::after,.card-info .add::after {
+ content:"";position:absolute;inset:3px;pointer-events:none;border-radius:.42rem;
+ border-block:1px solid currentColor;opacity:.22;
+}
+.nivi-zari {
+ display:inline-flex;gap:.46rem;align-items:center;padding:.55rem .82rem;
+ border:1px solid #b59d69;background:#f3ead4;color:#254634;
+ text-decoration:none;font-size:.83rem;font-weight:720;min-height:2.45rem;
+}
+.nivi-zari::before{
+ content:"";width:.68rem;height:.68rem;flex:none;transform:rotate(45deg);
+ border:1px solid #986b2b;box-shadow:inset 0 0 0 2px #f5edd7;background:#b48334;
+}
+.nivi-zari:hover{background:#eaddba;border-color:#917445}
+.workspace .solid,#panel .checkout-actions .add,.stylist #checkPhoto,.card-info .add {
+ background:linear-gradient(120deg,#315e46,#184333 70%);color:#fff3d3;border-color:#957847;
+}
+.workspace .solid:hover,#panel .checkout-actions .add:hover,.stylist #checkPhoto:hover,.card-info .add:hover{
+ background:#315e46;
+}
+.nivi-account-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+#panel .nivi-account-actions button{margin:0}
+#panel .nivi-account-actions .subtle{padding:.48rem .65rem;text-decoration:none}
+#panel .nivi-account-actions .subtle:hover{background:#e9eddf;border-radius:.5rem}
+@media(max-width:650px){
+ .nivi-pallu-hero::before{inset:-23% -25% -24% 13%;opacity:.85}
+ .nivi-pallu-hero::after{background:linear-gradient(90deg,#103329fa,#103329d8 34%,#10332924 86%)}
+ .nivi-pallu-hero{min-height:10.4rem}
+ .nivi-account-banner::before{inset:-38% -16% -30% 18%}
+}
+@media(prefers-reduced-motion:reduce){
+ .nivi-pallu-hero::before,.nivi-account-banner::before{animation:none!important;transform:none!important}
+}
+@media print{.nivi-pallu-hero::before,.nivi-pallu-hero::after{display:none}}
+
+.nivi-refresh{margin-top:.75rem;border-radius:.55rem}

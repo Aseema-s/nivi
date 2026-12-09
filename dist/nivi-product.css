@@ -1,0 +1,36 @@
+
+.nivi-product-layout{margin:0 auto;max-width:91rem;padding:clamp(1.15rem,3.3vw,3.5rem) clamp(1rem,5vw,5rem) 5rem}
+.nivi-product-breadcrumb{display:flex;align-items:center;gap:.45rem .64rem;flex-wrap:wrap;font-size:.85rem;color:#3d5648;margin-bottom:clamp(1rem,3vw,2.15rem)}
+.nivi-product-breadcrumb [aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(64vw,55ch);font-weight:650;color:#243b30}
+.nivi-product-breadcrumb a:hover{text-decoration:underline;text-underline-offset:.16rem}
+.nivi-product-grid{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.12fr);gap:clamp(1.35rem,4.5vw,5rem);align-items:start}
+.nivi-product-media{min-width:0}.nivi-product-media .product-photo-missing{margin:0;display:grid;place-items:center;min-height:15rem;background:#e6e7d9;border:1px solid #9ba686}
+.nivi-product-media .nivi-gallery .gallery-stage{width:100%;aspect-ratio:4/4.35;max-height:none;border-radius:1rem;border:1px solid #c7b37c;background:#eae5d7;box-shadow:0 10px 24px #344e411a}
+.nivi-product-media .nivi-gallery .gallery-stage img{max-height:none;width:100%;height:100%;object-fit:contain}
+.nivi-product-media .nivi-gallery .gallery-stage.is-enlarged{aspect-ratio:4/4.35;max-height:none;overflow:auto}
+.nivi-product-media .nivi-gallery .gallery-stage.is-enlarged img{width:150%;height:auto;max-width:none}
+.nivi-product-info{min-width:0;padding:.2rem 0}.nivi-product-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
+.nivi-product-meta span{padding:.3rem .7rem;border-radius:4rem;background:#e9eadc;color:#344e41;font-size:.79rem;font-weight:660}
+.nivi-product-info h1{font:normal clamp(2.35rem,4.35vw,4.4rem)/1.03 var(--serif);letter-spacing:-.043em;color:#30483b;margin:0 0 1.25rem;overflow-wrap:anywhere}
+.nivi-product-price{font:700 clamp(1.42rem,2.6vw,2.5rem)/1.15 var(--serif);color:#30483b;margin:0 0 .8rem}
+.nivi-product-stock{display:flex;align-items:center;gap:.48rem;margin:0 0 1rem;color:#344e41;font-size:.92rem;font-weight:640}
+.nivi-product-stock:before{content:"";display:inline-block;width:.58rem;height:.58rem;background:#93733b;border-radius:50%}
+.nivi-product-stock[data-state=yes]:before{background:#588157}.nivi-product-stock[data-state=no]:before{background:#915a46}
+.nivi-product-actions{border-top:1px solid #c7b89280;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;padding-top:1.15rem;align-items:stretch}
+.nivi-product-qty{display:flex;align-items:center;gap:.33rem;border:1px solid #c6b98e;border-radius:.65rem;padding:.25rem;background:#f8f3e3}
+.nivi-product-qty button,.nivi-product-save{border:0;background:transparent;font-weight:700;min-width:2rem;min-height:2.3rem}
+.nivi-product-qty output{min-width:1.15rem;text-align:center;font-weight:680}
+.nivi-product-actions .nivi-product-add{border-radius:2rem;border:1px solid #b39554;background:linear-gradient(105deg,#344e41,#1c392e);color:#fff5d8;font-weight:700;min-height:3rem}
+.nivi-product-save{padding:0 .74rem;border:1px solid #c6b98e;border-radius:.65rem;color:#344e41;font:1.45rem/1 var(--sans)}
+.nivi-product-save[aria-pressed=true]{background:#e2e8d7}
+.nivi-product-confirmation{min-height:2rem;display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font-size:.85rem;margin:.6rem 0}
+.nivi-product-description{border-top:1px solid #c7b89280;margin:.7rem 0 1rem;padding:1rem 0 0}
+.nivi-product-description h2{font-size:1.35rem;letter-spacing:0;line-height:1.15;margin:0 0 .55rem}
+.nivi-product-description p{white-space:pre-line;color:#3d5648;margin:0}
+@media(max-width:760px){.nivi-product-layout{padding-bottom:3rem}.nivi-product-grid{grid-template-columns:minmax(0,1fr);gap:1.4rem}.nivi-product-media .nivi-gallery .gallery-stage,.nivi-product-media .nivi-gallery .gallery-stage.is-enlarged{aspect-ratio:4/4}.nivi-product-info h1{font-size:clamp(2.18rem,7vw,3.1rem)}}
+@media(max-width:370px){.nivi-product-actions{gap:.4rem}.nivi-product-qty{gap:.1rem}.nivi-product-qty button{min-width:1.52rem}.nivi-product-save{padding:0 .52rem}}
+
+.nivi-product-info{padding:clamp(1rem,3.5vw,2.7rem);border:1px solid #c4a67568;border-radius:1rem;background:linear-gradient(156deg,#fffdf5,#f5f0e1);box-shadow:0 10px 30px #344e4117}
+.nivi-product-meta span{border:1px solid #b89b6270}
+.nivi-product-description{margin-top:1.1rem}
+.nivi-product-description p{overflow-wrap:anywhere}

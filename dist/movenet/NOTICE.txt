@@ -1,0 +1,4 @@
+TensorFlow.js 4.22.0 and MoveNet MultiPose Lightning 1, Google, Apache License 2.0.
+SDK: https://www.npmjs.com/package/@tensorflow/tfjs/v/4.22.0
+Model: https://www.kaggle.com/models/google/movenet/tfJs/multipose-lightning/1
+The preprocessing and output layout follow the MoveNet reference in tensorflow/tfjs-models.

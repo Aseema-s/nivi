@@ -1,0 +1,14 @@
+.bag-page:has(.payment-layout){max-width:76rem;padding-block:clamp(2rem,5vw,4rem)}
+.bag-page > h1{font-size:clamp(2.25rem,4vw,3.75rem);margin:0 0 1.25rem}
+.payment-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}
+.payment-card{min-width:0;background:#fffdf7;border:1px solid #d8cbb2;border-radius:14px;padding:clamp(1rem,2.5vw,1.75rem)}
+.payment-card h2{font-size:clamp(1.4rem,2.5vw,2rem);margin:0 0 1rem}
+.payment-form > .primary{margin-top:.65rem}
+.payment-form .checkout-status:empty{display:none}
+.payment-form .checkout-status:not(:empty){padding:.75rem 1rem;background:#edf2e8;border-radius:8px;color:#244635;margin:.8rem 0}
+.payment-lines{padding:0;list-style:none;margin:0}
+.payment-lines li,.payment-total{display:flex;justify-content:space-between;gap:1rem}
+.payment-lines li{padding:.75rem 0;border-bottom:1px solid #e7ddca}
+.payment-lines strong,.payment-total strong{white-space:nowrap}
+.payment-total{font-weight:700;margin:1rem 0}
+@media(max-width:700px){.payment-layout{grid-template-columns:1fr}.payment-card:last-child{order:-1}}

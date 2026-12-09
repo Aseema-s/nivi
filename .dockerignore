@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!integration/
+!integration/package.json
+!integration/package-lock.json
+!integration/*.mjs
+integration/*.test.mjs
+!dist/
+!dist/**
+dist/**/.env*

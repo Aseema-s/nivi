@@ -1,0 +1,184 @@
+body :is(.primary,.add,.subtle,.hero-actions a,#reset,.filter-chip,.nivi-zari,.nivi-text-link),body .hero .hero-actions a,.nivi-admin button{border-radius:14px!important;box-shadow:none!important;text-shadow:none;background-image:none!important;text-decoration:none!important}
+body :is(.primary,.add,.hero-actions .primary){background:var(--heritage-emerald);color:white}
+body .hero .hero-actions .subtle{background:#e6eee5;color:var(--heritage-emerald);border:0}
+body :is(.nivi-text-link,#reset,.filter-chip,.subtle){background:#e6eee5;color:var(--heritage-emerald);padding:.55em .9em;border:0}
+body :is(.hero-actions a,.primary,.subtle,.add,.nivi-text-link,.bar nav a,.nivi-zari)::before,body :is(.hero-actions a,.primary,.subtle,.add,.nivi-text-link,.bar nav a,.nivi-zari)::after{content:none!important}
+body .bar nav a:hover,body .bar nav a:focus-visible{color:#38624d;background:transparent;border-color:transparent}
+body .nivi-fabric:hover strong,body .nivi-text-link:hover{text-decoration:none}
+body .nivi-fabric-caption{border:0}
+body .nivi-header-search:focus-within{outline:2px solid #38624d;outline-offset:1px;box-shadow:none}
+body .nivi-header-search input:focus{outline:none;box-shadow:none}
+.boutique-footer{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:var(--heritage-emerald);color:white;padding:2.5rem 7vw}
+.boutique-footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}.boutique-footer :is(a,button){color:inherit;background:transparent;text-decoration:none;border:0;font:inherit;padding:0}.boutique-footer .wordmark{font:3rem Georgia,serif}
+.bag-page{max-width:54rem;min-height:45vh;margin:auto;padding:3rem 5vw}
+
+/* Grow the highlight behind the label without moving adjacent links. */
+body :is(.bar nav a, .boutique-footer nav a, .boutique-footer nav button) {
+  position: relative;
+  isolation: isolate;
+  --nav-wash: #e1ebdd;
+}
+body .boutique-footer nav > * { --nav-wash: #34594a; }
+body :is(.bar nav a, .boutique-footer nav a, .boutique-footer nav button)::before {
+  content: "" !important;
+  position: absolute;
+  inset: -.12em -.36em;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: .45em;
+  background: var(--nav-wash);
+  opacity: 0;
+  transform: scaleX(.52);
+  transition: transform 180ms ease-out, opacity 150ms ease-out;
+}
+@media (hover: hover) {
+  body :is(.bar nav a, .boutique-footer nav a, .boutique-footer nav button):hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+body :is(.bar nav a, .boutique-footer nav a, .boutique-footer nav button):focus-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(.bar nav a, .boutique-footer nav a, .boutique-footer nav button)::before { transition: none; }
+}
+
+body .boutique-footer nav :is(a, button) {
+  --nav-wash: #b9d8b5;
+  color: #daebd5;
+}
+body .boutique-footer nav :is(a, button):is(:hover, :focus-visible) {
+  color: #153b30;
+}
+body .boutique-footer nav :is(a, button):is(:hover, :focus-visible)::before {
+  opacity: 1;
+  transition: transform 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  body .boutique-footer nav :is(a, button):is(:hover, :focus-visible)::before { transition: none; }
+}
+
+/* The field itself carries focus so its silhouette stays intact. */
+.collection #search:focus,
+body .nivi-header-search:focus-within input {
+  border-color: #52775d;
+  outline: none;
+  box-shadow: 0 0 0 2px #52775d;
+}
+body .bar .nivi-header-search:focus-within { outline: none; box-shadow: none; }
+body .bar .nivi-header-search input:focus { box-shadow: 0 0 0 2px #52775d; }
+body .stylist #checkPhoto {
+  background: #214b38;
+  color: #fffdf6;
+  border: 0;
+  padding: .8em 1.25em;
+}
+body .stylist #checkPhoto:hover { background: #305b44; }
+body .stylist #checkPhoto:disabled { background: #536b59; color: white; opacity: 1; }
+body .stylist #checkPhoto::after { content: none; }
+body :is(.card-media .heart, .nivi-product-save) {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+  border: 1px solid #698471;
+  background: #eff4eb;
+  color: #214b38;
+}
+body :is(.card-media .heart, .nivi-product-save)[aria-pressed="true"] {
+  background: #214b38;
+  border-color: #214b38;
+  color: #d7ebcf;
+}
+body :is(.card-media .heart, .nivi-product-save, .stylist #checkPhoto):focus-visible {
+  outline: 2px solid #52775d;
+  outline-offset: 3px;
+}
+
+.nivi-admin :is(.workspace,dialog) button.solid {
+  background:#224b39; color:#fffdf6; border:1px solid #224b39; padding:.65rem 1rem;
+}
+.nivi-admin :is(.workspace,dialog) button.solid:hover { background:#315e46; }
+.nivi-admin :is(.workspace,dialog) button.solid:disabled { background:#536b59; color:white; opacity:1; }
+.nivi-admin .workspace button.solid::after { content:none; }
+.nivi-admin .invoice-actions { display:flex; gap:.75rem; flex-wrap:wrap; margin-block:1rem; }
+.nivi-admin #view > button.solid { display:block; margin-block:1rem; }
+.nivi-admin .store-content-form button.solid { margin-top:.75rem; }
+
+/* Keep shared controls readable and consistent without changing the product photography. */
+.nivi-admin :is(button,input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  border-radius:.65rem;
+  border-color:#9aab99;
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease;
+}
+.nivi-admin :is(button,input:not([type=checkbox]):not([type=radio]),select,textarea):focus-visible {
+  outline:3px solid #52775d;
+  outline-offset:2px;
+}
+.nivi-admin button:not(:disabled):hover {
+  transform:translateY(-1px);
+  border-color:#66866d;
+}
+.nivi-admin :is(button,input,select,textarea):disabled {
+  opacity:1;
+  color:#43584a;
+  background:#e3e9df;
+  border-color:#a8b7a3;
+}
+.nivi-admin button.solid:disabled {
+  color:#fffdf6;
+  background:#536b59;
+  border-color:#536b59;
+}
+.nivi-admin .tablewrap { border-radius:.65rem; }
+.nivi-admin .order-form { gap:1rem; }
+.nivi-admin .intake-fields { gap:.7rem; }
+.nivi-admin .demo-entry {
+  display:block;
+  width:100%;
+  margin:.9rem auto 0;
+  padding:.7rem .85rem;
+  color:#f8edcc;
+  background:#1b4938;
+  border:1px solid #b28c51;
+  font-weight:650;
+}
+.nivi-admin .demo-entry:hover { background:#275741; }
+
+body:not(.nivi-admin) :is(button:not(.nivi-fabric):not(.heart):not(.nivi-product-save):not(#saved):not(#bag):not([aria-label="Search the catalog"]),input:not([type=checkbox]):not([type=radio]),select,textarea),
+body:not(.nivi-admin) :is(.primary,.add,.subtle,.nivi-text-link) {
+  border-radius:.65rem;
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease;
+}
+body:not(.nivi-admin) :is(button,input:not([type=checkbox]):not([type=radio]),select,textarea):focus-visible {
+  outline:3px solid #52775d;
+  outline-offset:2px;
+}
+body:not(.nivi-admin) button:not(:disabled):not(.nivi-fabric):not(.heart):not(.nivi-product-save):not(#saved):not(#bag):not([aria-label="Search the catalog"]):hover {
+  transform:translateY(-1px);
+  border-color:#66866d;
+}
+body:not(.nivi-admin) button:disabled {
+  opacity:1;
+  color:#43584a;
+  background:#e3e9df;
+  border-color:#a8b7a3;
+}
+body:not(.nivi-admin) :is(button.primary,button.add):disabled {
+  color:#fffdf6;
+  background:#536b59;
+  border-color:#536b59;
+}
+.nivi-admin button,.nivi-admin .primary,.nivi-admin .add,.nivi-admin .subtle,
+body:not(.nivi-admin) :is(button.primary,button.add,button.subtle,a.primary,a.subtle) {
+  border-radius:.65rem!important;
+}
+.nivi-admin .signin-card #googleSignin { margin-block:.75rem; }
+@media(prefers-reduced-motion:reduce) {
+  .nivi-admin :is(button,input,select,textarea),
+  body:not(.nivi-admin) :is(button,input,select,textarea) { transition:none; }
+}
