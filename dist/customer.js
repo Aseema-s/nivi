@@ -58,7 +58,7 @@
   hint.append(fold,el('span','Loading your orders…'));return hint;
  }
  function updateOrderHint(hint,message){delete hint.dataset.loading;hint.textContent=message}
- function authUI(body,after){
+ function authUI(body,after,{redirectStaff=true}={}){
   const auth=el('div','','nivi-auth');body.append(auth);
   if(!cfg.customerGoogleClientId){
    auth.append(el('p','Google sign-in is unavailable in this preview.','checkout-help'));return;
@@ -82,7 +82,7 @@
      if(version!==attempt||!holder.isConnected)return;
      clearTimeout(timer);msg.textContent='Signing in...';
      try{customer=await api('customer/google','POST',{credential:result.credential});profile=null;
-      if(customer.admin===true){window.location.assign('/admin.html');return}
+      if(redirectStaff&&customer.admin===true){window.location.assign('/admin.html');return}
       setNav();if(version===attempt&&holder.isConnected)after()}
      catch(e){msg.textContent=e.message;retry.hidden=false}
     }});
@@ -250,7 +250,7 @@
   }
   if(!customer){
    body.replaceChildren(el('h2','Sign in for test checkout'),el('p','Sign in with Google to continue. Your bag stays here; no real payment or delivery will take place.','checkout-help'));
-   authUI(body,()=>checkoutUI(body,items,onPaid,summary));return;
+   authUI(body,()=>checkoutUI(body,items,onPaid,summary),{redirectStaff:false});return;
   }
   const guest=!!customer.guest;
   const title=el('h1','Checkout');
