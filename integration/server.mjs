@@ -27,7 +27,7 @@ if(web.origin!==origin||!(web.protocol==='https:'||(web.protocol==='http:'&&web.
 const googleClientId=env.GOOGLE_WEB_CLIENT_ID||'';
 const google=new OAuth2Client(googleClientId);
 const verifyGoogle=async(idToken,audience)=>(await google.verifyIdToken({idToken,audience})).getPayload();
-const customers=createCustomers({verifyGoogle,clientId:googleClientId,origin});
+const customers=createCustomers({verifyGoogle,clientId:googleClientId,origin,guestSecret:env.SESSION_SECRET});
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 const statePath=resolve(env.NIVI_STATE_DIR||fileURLToPath(new URL('./.local-data/',import.meta.url)));
 const state=createState(statePath,env);
@@ -61,7 +61,7 @@ const ownerInvoiceAlert=isTestOrg?createOwnerInvoiceAlert({url:env.NIVI_OWNER_IN
 async function notifyOwner(receipt){
  try{await ownerInvoiceAlert?.(receipt)}catch{console.warn('Owner invoice webhook delivery needs review.')}
 }
-const companyDraftCheckout=isCompanyOrg&&env.NIVI_A4_STAFF_TEST_CHECKOUT==='true';
+const companyDraftCheckout=isCompanyOrg&&env.NIVI_A4_TEST_CHECKOUT==='true';
 const keepDraftInvoice=companyDraftCheckout||env.NIVI_ZOHO_DRAFT_INVOICES==='true';
 const checkoutCustomerId=companyDraftCheckout?env.ZOHO_A4_QA_CUSTOMER_ID:env.ZOHO_TEST_CUSTOMER_ID;
 const txnSpec={order:['ZOHO_ORDER_KEY_FIELD_ID','cf_nivi_order_key'],invoice:['ZOHO_INVOICE_KEY_FIELD_ID','cf_nivi_invoice_key'],payment:['ZOHO_PAYMENT_KEY_FIELD_ID','cf_razorpay_payment_key']};
@@ -224,7 +224,7 @@ async function finishPayment(receipt,owner){
 async function route(req,ip){
  const u=new URL(req.url),p=u.pathname,m=req.method;
  if(m==='GET'&&p==='/api/nivi/healthz')return json({ok:true});
- if(m==='GET'&&p==='/api/nivi/public-config')return json({customerGoogleClientId:googleClientId,checkoutMode:checkout?'test':'off',checkoutBooksSync:!!checkout&&syncedPay,...(checkout&&companyCheckout?{staffTestCheckout:true}:{}),...(checkout&&sandboxOnly?{guestTestCheckout:true}:{}),catalogMode:books?'zoho-books':'snapshot'});
+ if(m==='GET'&&p==='/api/nivi/public-config')return json({customerGoogleClientId:isCompanyOrg?'':googleClientId,checkoutMode:checkout?'test':'off',checkoutBooksSync:!!checkout&&syncedPay,...(checkout&&(sandboxOnly||companyCheckout)?{guestTestCheckout:true}:{}),catalogMode:books?'zoho-books':'snapshot'});
  if(m==='GET'&&p==='/api/nivi/store-content'){
   const row=editorial?await editorial.read():null;
   return json(row?.enabled?row:{enabled:false});
@@ -260,6 +260,7 @@ async function route(req,ip){
   return new Response(file.bytes,{headers:{'Content-Type':file.type,'Cache-Control':'private, max-age=60','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'}});
  }
  if(m==='POST'&&p==='/api/nivi/customer/google'){
+  if(isCompanyOrg)throw error(404,'Customer Google sign-in is unavailable.');
   throttle(ip+':customer-auth',12);
   const r=await customers.signin(req,await readBody(req));
   const staff=admin?.startFromVerifiedGoogle(req,r.verifiedClaims);
@@ -269,9 +270,9 @@ async function route(req,ip){
  }
  if(m==='POST'&&p==='/api/nivi/customer/logout')return json({ok:true},200,{'Set-Cookie':customers.signout(req)});
  if(m==='POST'&&p==='/api/nivi/checkout/guest'){
-  if(!checkout||!sandboxOnly)throw error(404,'Guest test checkout is unavailable.');
+  if(!checkout||(!sandboxOnly&&!companyCheckout))throw error(404,'Guest test checkout is unavailable.');
   throttle(ip+':guest-test-checkout',12);
-  const guest=customers.startTestGuest(req);
+  const guest=customers.startTestGuest(req,{persistent:companyCheckout});
   return json(guest.body,200,{'Set-Cookie':guest.cookie});
  }
  const s=customers.current(req);
@@ -327,8 +328,8 @@ async function route(req,ip){
  }
  if(m==='POST'&&p.startsWith('/api/nivi/checkout/')){
   if(!checkout)throw error(503,'Razorpay Test Mode is not configured.');
-  if(!customers.canWrite(req,s)||(s.guest&&!sandboxOnly))throw error(403,'Sign in again to continue.');
-  if(companyCheckout&&!admin.canUseCustomerSession(s))throw error(403,'Sign in with the approved NiVi staff account for A4 test checkout.');
+  if(!customers.canWrite(req,s)||(s.guest&&!sandboxOnly&&!companyCheckout))throw error(403,'Sign in again to continue.');
+  if(companyCheckout&&!s.guest)throw error(403,'Start guest checkout from your bag.');
   if(s.guest)throttle(ip+':guest-checkout',18);
   throttle(s.sub+':checkout',18);
   if(p.endsWith('/orders')&&receipts.size>=2000)throw error(503,'Test checkout capacity reached.');

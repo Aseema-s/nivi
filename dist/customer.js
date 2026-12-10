@@ -118,6 +118,7 @@
   return [Array.isArray(saved)?saved.filter(v=>typeof v==='string').length:0,quantity];
  }
  function openAccount(){
+  if(!cfg.customerGoogleClientId&&!customer){modal('My orders','Orders paid from this browser appear here.');return}
   const body=modal(customer?'My account':'Customer login',customer?'Your profile, sarees and orders in one place.':'Continue with Google to save your profile and view orders.');
   if(customer?.guest){body.append(mk('View test payments',showOrders));return}
   if(!customer){authUI(body,openAccount);const staff=el('a','Super Admin sign-in','nivi-account-link');staff.href='/admin.html';body.append(staff);return}
@@ -185,7 +186,7 @@
   try{
    const data=await api('customer/orders');
    if(!marker.isConnected)return;
-   updateOrderHint(marker,data.items.length||data.pending?.length?'Saved orders from this local test store.':'No test orders yet.');
+   updateOrderHint(marker,data.items.length||data.pending?.length?'Orders placed from this browser.':'No test orders yet.');
    for(const o of data.items){
     const row=el('article','','order-history-row');row.append(el('strong',o.booksOrderNumber||o.orderId),el('p',new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(o.amount/100)+' · '+o.date),el('p',o.booksSync==='not_applicable'?'Razorpay test payment. No Zoho record was created.':o.booksSync==='confirmed'?(o.invoiceState==='draft'?'Zoho Books draft invoice '+o.invoiceNumber:'Test payment recorded in Zoho.'):'Test payment captured. Zoho reconciliation needs review.'));appendDelivery(row,o);
     if(Array.isArray(o.items)&&o.items.length){
@@ -240,7 +241,7 @@
  }
  async function checkoutUI(body,items,onPaid,summary){
   if(!window.NIVI_COMMERCE.test){body.append(el('p','Test checkout is not configured.','checkout-help'));return}
-  if(!customer&&cfg.guestTestCheckout){
+  if(cfg.guestTestCheckout&&(!customer||(!customer.guest&&!cfg.customerGoogleClientId))){
    const waiting=el('p','Preparing test checkout…','checkout-help');
    waiting.setAttribute('role','status');
    body.replaceChildren(waiting);
@@ -249,7 +250,7 @@
    if(!waiting.isConnected)return;
   }
   if(!customer){
-   body.replaceChildren(el('h2','Sign in for test checkout'),el('p',cfg.staffTestCheckout?'Use your approved staff Google account for this test checkout.':'Sign in with Google to continue. Your bag stays here; no real payment or delivery will take place.','checkout-help'));
+   body.replaceChildren(el('h2','Sign in for test checkout'),el('p','Sign in with Google to continue. Your bag stays here; no real payment or delivery will take place.','checkout-help'));
    authUI(body,()=>checkoutUI(body,items,onPaid,summary),{redirectStaff:false});return;
   }
   const guest=!!customer.guest;
