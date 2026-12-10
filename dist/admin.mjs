@@ -305,7 +305,7 @@ function readTrackingImage(file){
 function trackingPanel(o){
  const orderTracking=normalTracking(o.tracking);
  const panel=add(el('section','','tracking-panel'),el('h3','Courier and barcode'));
- const editable=['packed','ready_to_dispatch'].includes(o.status)&&(mode==='demo'||session?.tracking===true);
+ const editable=['packed','ready_to_dispatch','shipped','out_for_delivery'].includes(o.status)&&(mode==='demo'||session?.tracking===true);
  if(!editable&&!orderTracking.code&&!orderTracking.carrier&&o.status!=='packed')return null;
  const existing=el('div','','tracking-preview');
  function showAttachment(){
@@ -328,7 +328,7 @@ function trackingPanel(o){
  const feedback=el('p','','status');feedback.setAttribute('role','status');
  const remove=input('','checkbox');const removeField=field('Remove saved barcode photo',remove);
  removeField.hidden=mode!=='live'||!orderTracking.image;
- const hint=mode==='live'?'Attach a barcode or label photo (JPG, PNG, WebP; 1 MB max). Photos stay in the staff workspace.':'Demo only. Carrier and code are saved in this browser; the photo is not stored.';
+ const hint=mode==='live'?'Attach a barcode or label photo (JPG, PNG, WebP; 1 MB max). The customer can view the photo from My orders.':'Demo only. Carrier and code are saved in this browser; the photo is not stored.';
  panel.append(el('p',hint,'dim'),existing);
  const save=btn('Save tracking',async()=>{
   if(save.disabled)return;

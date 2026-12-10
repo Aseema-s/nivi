@@ -165,7 +165,7 @@ export function createAdminHandler({siteOrigin,googleClientId,adminEmails,adminS
      const result=await shipmentTracking.save(id,data,image,async()=>{
       const order=await zoho.getOrderContext(id);
       const status=(localDelivery?await shipmentTracking.getDelivery(id):null)??order.deliveryStatus;
-      if(!['packed','ready_to_dispatch'].includes(status))throw new HttpError(409,'Mark this order as Packed or Ready to dispatch before adding tracking.');
+      if(!['packed','ready_to_dispatch','shipped','out_for_delivery'].includes(status))throw new HttpError(409,'Tracking can be added from Packed through Out for delivery.');
      });
      return json({tracking:result});
     }
