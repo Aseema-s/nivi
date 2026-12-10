@@ -328,7 +328,7 @@ async function route(req,ip){
  if(m==='POST'&&p.startsWith('/api/nivi/checkout/')){
   if(!checkout)throw error(503,'Razorpay Test Mode is not configured.');
   if(!customers.canWrite(req,s)||(s.guest&&!sandboxOnly))throw error(403,'Sign in again to continue.');
-  if(companyCheckout&&!admin.isSignedInAs(req,s.sub))throw error(403,'Sign in with the approved NiVi staff account for A4 test checkout.');
+  if(companyCheckout&&!admin.canUseCustomerSession(s))throw error(403,'Sign in with the approved NiVi staff account for A4 test checkout.');
   if(s.guest)throttle(ip+':guest-checkout',18);
   throttle(s.sub+':checkout',18);
   if(p.endsWith('/orders')&&receipts.size>=2000)throw error(503,'Test checkout capacity reached.');

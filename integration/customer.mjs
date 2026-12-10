@@ -35,7 +35,7 @@ export function createCustomers({verifyGoogle,clientId,origin,now=Date.now}){
    for(const [k,s] of sessions)if(s.expires<=now())sessions.delete(k);
    if(sessions.size>=1000)throw Object.assign(Error('Sign-in capacity reached'),{status:503});
    const prev=current(req);if(prev)sessions.delete(prev.sid);
-   const sid=id(),s={sid,sub:user.sub,email,name:String(user.name??'').slice(0,100),csrf:id(),expires:now()+life};
+   const sid=id(),s={sid,sub:user.sub,email,googleDomain:typeof user.hd==='string'?user.hd:null,name:String(user.name??'').slice(0,100),csrf:id(),expires:now()+life};
    sessions.set(sid,s);return {body:publicData(s),cookie:secure(sid),verifiedClaims:user};
   },
   signout(req){

@@ -201,7 +201,7 @@ export function createAdminHandler({siteOrigin,googleClientId,adminEmails,adminS
    return json({error:'Not found'},404);
   }catch(e){const status=Number.isInteger(e?.status)&&e.status>=400&&e.status<=599?e.status:502;return json({error:status<500||e instanceof HttpError?e.message:'Admin service request failed'},status)}
  }
- return Object.assign(handler,{isSignedInAs(req,sub){return current(req)?.sub===sub&&!!sub},startFromVerifiedGoogle(req,claims){
+ return Object.assign(handler,{canUseCustomerSession(s){return !!s&&!s.guest&&!!eligibleGoogle({email:s.email,sub:s.sub,hd:s.googleDomain,email_verified:true})},startFromVerifiedGoogle(req,claims){
   if(req.headers.get('origin')!==origin.origin)return null;
   const user=eligibleGoogle(claims);
   return user?login(req,user).set:null;
