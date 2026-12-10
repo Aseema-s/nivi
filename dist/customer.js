@@ -185,6 +185,7 @@
   const body=modal('My orders','Your order history.'),marker=orderLoading();body.append(marker);
   try{
    const data=await api('customer/orders');
+   if(!customer)try{customer=await api('customer/session')}catch{}
    if(!marker.isConnected)return;
    updateOrderHint(marker,data.items.length||data.pending?.length?'Orders placed from this browser.':'No test orders yet.');
    for(const o of data.items){
@@ -360,6 +361,6 @@
   }catch{}
   finally{if(loading)loading.hidden=true;grid?.removeAttribute('aria-busy');window.niviCatalogReady?.()}
  }
- $('ordersEntry')?.addEventListener('click',()=>customer?showOrders():openAccount());
+ $('ordersEntry')?.addEventListener('click',()=>customer||!cfg.customerGoogleClientId?showOrders():openAccount());
  init();
 })();
