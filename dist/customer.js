@@ -249,7 +249,7 @@
    if(!waiting.isConnected)return;
   }
   if(!customer){
-   body.replaceChildren(el('h2','Sign in for test checkout'),el('p','Sign in with Google to continue. Your bag stays here; no real payment or delivery will take place.','checkout-help'));
+   body.replaceChildren(el('h2','Sign in for test checkout'),el('p',cfg.staffTestCheckout?'Use your approved staff Google account for this test checkout.':'Sign in with Google to continue. Your bag stays here; no real payment or delivery will take place.','checkout-help'));
    authUI(body,()=>checkoutUI(body,items,onPaid,summary),{redirectStaff:false});return;
   }
   const guest=!!customer.guest;

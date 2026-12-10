@@ -61,7 +61,9 @@ const ownerInvoiceAlert=isTestOrg?createOwnerInvoiceAlert({url:env.NIVI_OWNER_IN
 async function notifyOwner(receipt){
  try{await ownerInvoiceAlert?.(receipt)}catch{console.warn('Owner invoice webhook delivery needs review.')}
 }
-const keepDraftInvoice=env.NIVI_ZOHO_DRAFT_INVOICES==='true';
+const companyDraftCheckout=isCompanyOrg&&env.NIVI_A4_STAFF_TEST_CHECKOUT==='true';
+const keepDraftInvoice=companyDraftCheckout||env.NIVI_ZOHO_DRAFT_INVOICES==='true';
+const checkoutCustomerId=companyDraftCheckout?env.ZOHO_A4_QA_CUSTOMER_ID:env.ZOHO_TEST_CUSTOMER_ID;
 const txnSpec={order:['ZOHO_ORDER_KEY_FIELD_ID','cf_nivi_order_key'],invoice:['ZOHO_INVOICE_KEY_FIELD_ID','cf_nivi_invoice_key'],payment:['ZOHO_PAYMENT_KEY_FIELD_ID','cf_razorpay_payment_key']};
 const requiredTxnFields=Object.entries(txnSpec).filter(([scope])=>!keepDraftInvoice||scope!=='payment');
 const transactionFields=requiredTxnFields.every(([, [setting]])=>/^\d{5,24}$/.test(env[setting]||''))
@@ -69,7 +71,11 @@ const transactionFields=requiredTxnFields.every(([, [setting]])=>/^\d{5,24}$/.te
  :null;
 const perBuyerRequested=env.NIVI_ZOHO_TEST_PER_BUYER==='true';
 const testBuyerFieldId=isTestOrg&&perBuyerRequested&&/^\d{5,24}$/.test(env.ZOHO_TEST_BUYER_FIELD_ID||'')?env.ZOHO_TEST_BUYER_FIELD_ID:null;
-const books=zoho?createBooksBridge(zoho,{testOrganizationId:env.ZOHO_TEST_ORG_ID,testCustomerId:env.ZOHO_TEST_CUSTOMER_ID,testBuyerFieldId,razorpayClearingAccountId:env.ZOHO_RAZORPAY_CLEARING_ACCOUNT_ID,checkoutLedger:ledger,stockLocationId:env.ZOHO_STOCK_LOCATION_ID,deliveryFieldId:env.ZOHO_DELIVERY_FIELD_ID,deliveryFieldKey:env.ZOHO_DELIVERY_FIELD_API_NAME,transactionFields,keepDraftInvoice}):null;
+const checkoutZoho=companyDraftCheckout&&env.ZOHO_A4_QA_REFRESH_TOKEN
+ ?createZoho({...env,ZOHO_REFRESH_TOKEN:env.ZOHO_A4_QA_REFRESH_TOKEN}):zoho;
+const booksOptions={testOrganizationId:env.ZOHO_TEST_ORG_ID,testCustomerId:checkoutCustomerId,testBuyerFieldId,razorpayClearingAccountId:env.ZOHO_RAZORPAY_CLEARING_ACCOUNT_ID,checkoutLedger:ledger,stockLocationId:env.ZOHO_STOCK_LOCATION_ID,deliveryFieldId:env.ZOHO_DELIVERY_FIELD_ID,deliveryFieldKey:env.ZOHO_DELIVERY_FIELD_API_NAME,transactionFields,keepDraftInvoice,companyDraftCheckout};
+const books=zoho?createBooksBridge(zoho,booksOptions):null;
+const checkoutBooks=checkoutZoho!==zoho?createBooksBridge(checkoutZoho,booksOptions):books;
 const catalogueCache=books?createCatalogueCache(join(statePath,'catalogue-'+zoho.organizationId+'.json'),async()=>{
   const result=await books.listCatalogue();
   rememberActive(result.catalogue);
@@ -118,9 +124,13 @@ async function catalogueProducts(rows){
  return intents?intents.availability(products):products;
 };
 const sandboxOnly=env.NIVI_RAZORPAY_ONLY_TEST==='true'&&web.protocol==='http:'&&web.hostname==='localhost'&&host==='127.0.0.1'&&!!books;
-const syncedPay=!sandboxOnly&&env.NIVI_TEST_CHECKOUT==='true'&&isTestOrg&&!!googleClientId&&(perBuyerRequested?!!testBuyerFieldId:!!env.ZOHO_TEST_CUSTOMER_ID)&&(keepDraftInvoice||!!env.ZOHO_RAZORPAY_CLEARING_ACCOUNT_ID)&&!!transactionFields;
+const isolatedCheckout=isTestOrg&&env.NIVI_TEST_CHECKOUT==='true'&&
+ (perBuyerRequested?!!testBuyerFieldId:!!checkoutCustomerId)&&
+ (keepDraftInvoice||!!env.ZOHO_RAZORPAY_CLEARING_ACCOUNT_ID)&&!!transactionFields;
+const companyCheckout=companyDraftCheckout&&!!admin&&/^\d{5,24}$/.test(checkoutCustomerId||'');
+const syncedPay=!sandboxOnly&&!!googleClientId&&(isolatedCheckout||companyCheckout);
 const keyReady=/^rzp_test_[a-z0-9]+$/i.test(env.RAZORPAY_TEST_KEY_ID||'')&&!!env.RAZORPAY_TEST_KEY_SECRET;
-const intents=(syncedPay||sandboxOnly)&&keyReady?createTestIntents(join(statePath,'intents',createHash('sha256').update((sandboxOnly?[zoho.organizationId,env.RAZORPAY_TEST_KEY_ID,'razorpay-only']: [zoho.organizationId,env.RAZORPAY_TEST_KEY_ID,testBuyerFieldId?'per-buyer:'+testBuyerFieldId:env.ZOHO_TEST_CUSTOMER_ID]).join(':')).digest('hex')),state):null;
+const intents=(syncedPay||sandboxOnly)&&keyReady?createTestIntents(join(statePath,'intents',createHash('sha256').update((sandboxOnly?[zoho.organizationId,env.RAZORPAY_TEST_KEY_ID,'razorpay-only']: [zoho.organizationId,env.RAZORPAY_TEST_KEY_ID,testBuyerFieldId?'per-buyer:'+testBuyerFieldId:checkoutCustomerId]).join(':')).digest('hex')),state):null;
 const checkout=intents?createCheckout({keyId:env.RAZORPAY_TEST_KEY_ID,keySecret:env.RAZORPAY_TEST_KEY_SECRET,catalog:freshCatalogue,intents}):null;
 const webhookSecret=env.RAZORPAY_TEST_WEBHOOK_SECRET||'';
 const webhookReady=!!checkout&&webhookSecret.length>=16&&webhookSecret!==env.RAZORPAY_TEST_KEY_SECRET
@@ -150,7 +160,7 @@ async function listStaffTestPayments(){
   if(!receipt)continue;
   const status=receipt.booksSync;
   if(!['review_required','not_applicable','confirmed'].includes(status)||!/^pay_[a-z0-9]+$/i.test(receipt.paymentId||''))continue;
-  const journal=isTestOrg?await ledger.read(receipt.paymentId):null;
+  const journal=syncedPay?await ledger.read(receipt.paymentId):null;
   const invoiceId=/^\d{5,24}$/.test(receipt.invoiceId??'')?receipt.invoiceId:null;
   const alert=isTestOrg&&invoiceId&&status==='confirmed'?await ledger.read('owner-invoice-'+zoho.organizationId+'-'+invoiceId):null;
   items.push({orderId:intent.orderId,paymentId:receipt.paymentId,amount:receipt.amount,date:receipt.date,status,
@@ -195,14 +205,14 @@ async function finishPayment(receipt,owner){
       if(!match?.id||!Number.isInteger(rateMinor))throw Error('Unresolved item from verified checkout');
       return {itemId:match.id,quantity:item.quantity,rateMinor};
      });
-     zohoResult=await books.syncVerifiedPayment({mode:'test',razorpayPaymentId:receipt.paymentId,razorpayOrderId:receipt.orderId,customerId:env.ZOHO_TEST_CUSTOMER_ID,buyerRef:owner,lines,amountMinor:receipt.amount,currency:receipt.currency,paidAt:receipt.paidAt??new Date().toISOString()});
+     zohoResult=await checkoutBooks.syncVerifiedPayment({mode:'test',razorpayPaymentId:receipt.paymentId,razorpayOrderId:receipt.orderId,customerId:checkoutCustomerId,buyerRef:owner,lines,amountMinor:receipt.amount,currency:receipt.currency,paidAt:receipt.paidAt??new Date().toISOString()});
      if(zohoResult?.status&&zohoResult.status!=='completed'&&zohoResult.status!=='confirmed')booksSync='review_required';
     }catch{booksSync='review_required'}
     finally{if(syncedPay)catalogueCache.invalidate()}
     const items=(receipt.items??[]).map(({sku,name,quantity,pricePaise})=>({sku,name:name??sku,quantity,pricePaise}));
     const invoiceReference=zohoResult?.invoiceNumber?{invoiceNumber:zohoResult.invoiceNumber,invoiceState:zohoResult.invoiceState}:{};
     const out={...invoiceReference,items,orderId:receipt.orderId,paymentId:receipt.paymentId,amount:receipt.amount,currency:receipt.currency,status:receipt.status,booksSync,date:new Date().toISOString().slice(0,10),invoiceId:zohoResult?.invoiceId??null,salesOrderId:zohoResult?.salesOrderId??null};
-    const verifiedBooksCustomer=syncedPay&&booksSync==='confirmed'&&zohoResult?.salesOrderId?(zohoResult.booksCustomerId??env.ZOHO_TEST_CUSTOMER_ID):null;
+    const verifiedBooksCustomer=syncedPay&&booksSync==='confirmed'&&zohoResult?.salesOrderId?(zohoResult.booksCustomerId??checkoutCustomerId):null;
     await storeReceipt(owner,{...out,...(verifiedBooksCustomer?{booksCustomerId:verifiedBooksCustomer,booksOrgId:zoho.organizationId}:{})});
     if(booksSync==='confirmed'||booksSync==='not_applicable')await checkout.settle(receipt.receipt);
     await notifyOwner(out);
@@ -214,7 +224,7 @@ async function finishPayment(receipt,owner){
 async function route(req,ip){
  const u=new URL(req.url),p=u.pathname,m=req.method;
  if(m==='GET'&&p==='/api/nivi/healthz')return json({ok:true});
- if(m==='GET'&&p==='/api/nivi/public-config')return json({customerGoogleClientId:googleClientId,checkoutMode:checkout?'test':'off',checkoutBooksSync:!!checkout&&syncedPay,...(checkout&&sandboxOnly?{guestTestCheckout:true}:{}),catalogMode:books?'zoho-books':'snapshot'});
+ if(m==='GET'&&p==='/api/nivi/public-config')return json({customerGoogleClientId:googleClientId,checkoutMode:checkout?'test':'off',checkoutBooksSync:!!checkout&&syncedPay,...(checkout&&companyCheckout?{staffTestCheckout:true}:{}),...(checkout&&sandboxOnly?{guestTestCheckout:true}:{}),catalogMode:books?'zoho-books':'snapshot'});
  if(m==='GET'&&p==='/api/nivi/store-content'){
   const row=editorial?await editorial.read():null;
   return json(row?.enabled?row:{enabled:false});
@@ -318,6 +328,7 @@ async function route(req,ip){
  if(m==='POST'&&p.startsWith('/api/nivi/checkout/')){
   if(!checkout)throw error(503,'Razorpay Test Mode is not configured.');
   if(!customers.canWrite(req,s)||(s.guest&&!sandboxOnly))throw error(403,'Sign in again to continue.');
+  if(companyCheckout&&!admin.isSignedInAs(req,s.sub))throw error(403,'Sign in with the approved NiVi staff account for A4 test checkout.');
   if(s.guest)throttle(ip+':guest-checkout',18);
   throttle(s.sub+':checkout',18);
   if(p.endsWith('/orders')&&receipts.size>=2000)throw error(503,'Test checkout capacity reached.');

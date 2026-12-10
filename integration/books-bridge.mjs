@@ -6,9 +6,10 @@ const text=x=>typeof x==='string'?x.trim():'';
 const decimal=x=>(typeof x==='number'||typeof x==='string')&&/^\d+(\.\d+)?$/.test(String(x).trim())&&Number.isFinite(Number(x))?Number(x):null;
 const minor=x=>{const n=decimal(x);if(n===null)return null;const cents=Math.round(n*100);return Number.isSafeInteger(cents)&&Math.abs(n*100-cents)<1e-6?cents:null};
 const reject=(condition,code,msg)=>{if(!condition)throw new HttpError(code,msg)};
-export function createBooksBridge(zoho,{testOrganizationId,testCustomerId,testBuyerFieldId,razorpayClearingAccountId,checkoutLedger,stockLocationId,deliveryFieldId,deliveryFieldKey,transactionFields,keepDraftInvoice=false}={}){
+export function createBooksBridge(zoho,{testOrganizationId,testCustomerId,testBuyerFieldId,razorpayClearingAccountId,checkoutLedger,stockLocationId,deliveryFieldId,deliveryFieldKey,transactionFields,keepDraftInvoice=false,companyDraftCheckout=false}={}){
  const request=zoho.request.bind(zoho);
  const scopedTest=()=>id(testOrganizationId)&&id(testOrganizationId)!=='60097612128'&&id(zoho.organizationId)===id(testOrganizationId);
+ const scopedCompanyDraft=()=>companyDraftCheckout&&keepDraftInvoice&&id(zoho.organizationId)==='60097612128'&&id(testCustomerId)&&!testBuyerFieldId;
  const buyerKey=owner=>createHash('sha256').update(JSON.stringify(['nivi-test-buyers-v1',id(testOrganizationId),owner])).digest('hex');
  const field=(scope,value)=>transactionFields?.[scope]?[{customfield_id:transactionFields[scope].id,value}]:[];
  function verifyField(doc,scope,value){
@@ -58,7 +59,7 @@ export function createBooksBridge(zoho,{testOrganizationId,testCustomerId,testBu
   return contactId;
  }
  async function syncVerifiedPayment(input){
-  reject(scopedTest()&&(id(testBuyerFieldId)||id(testCustomerId))&&(keepDraftInvoice||id(razorpayClearingAccountId))&&typeof checkoutLedger?.claim==='function'&&typeof checkoutLedger?.save==='function',503,'An isolated Zoho Books test organization, test customer, reconciliation ledger and, when recording payments, a clearing account are required');
+  reject((scopedTest()||scopedCompanyDraft())&&(id(testBuyerFieldId)||id(testCustomerId))&&(keepDraftInvoice||id(razorpayClearingAccountId))&&typeof checkoutLedger?.claim==='function'&&typeof checkoutLedger?.save==='function',503,'A configured Zoho test customer and reconciliation ledger are required. Company tests can only create drafts.');
   const {mode,razorpayPaymentId:pay,razorpayOrderId:order,customerId,buyerRef,lines,amountMinor,currency,paidAt}=input;
   const date=new Date(paidAt);
   reject(mode==='test'&&/^pay_[A-Za-z0-9]{5,40}$/.test(pay)&&/^order_[A-Za-z0-9]{5,40}$/.test(order)&&(id(testBuyerFieldId)?typeof buyerRef==='string'&&buyerRef.length>0&&buyerRef.length<=256:id(customerId)===id(testCustomerId))&&currency==='INR'&&Number.isSafeInteger(amountMinor)&&amountMinor>0&&Number.isFinite(date.valueOf())&&Array.isArray(lines)&&lines.length>0&&lines.length<=50,422,'Verified test payment details are invalid');
@@ -69,6 +70,12 @@ export function createBooksBridge(zoho,{testOrganizationId,testCustomerId,testBu
   const day=date.toISOString().slice(0,10);
   let customer_id=id(customerId);
   const party=id(testBuyerFieldId)?{buyerKey:buyerKey(buyerRef)}:{customer_id};
+  if(scopedCompanyDraft()){
+   const {contact}=await request('/contacts/'+customer_id);
+   reject(id(contact?.contact_id)===customer_id&&contact.contact_name==='NiVi QA Checkout TEST ONLY'&&
+    contact.contact_type==='customer'&&contact.status==='active'&&!contact.email,409,
+    'A4 checkout requires the active NiVi QA contact without an email address.');
+  }
   const fingerprint=createHash('sha256').update(JSON.stringify({order,...party,line_items,amountMinor,currency,day})).digest('hex');
   let state={status:'processing',fingerprint,stage:id(testBuyerFieldId)?'before_customer':'before_sales_order',paymentId:pay,orderId:order};
   const claimed=await checkoutLedger.claim(pay,state);
@@ -92,7 +99,7 @@ export function createBooksBridge(zoho,{testOrganizationId,testCustomerId,testBu
     customer_id=await syncTestContact(buyerRef);
     await save({booksCustomerId:customer_id,stage:'before_sales_order'});
    }
-   const created=(await request('/salesorders',{method:'POST',data:{customer_id,date:day,reference_number:order,line_items,...(transactionFields?{custom_fields:field('order',order)}:{})}})).salesorder;
+   const created=(await request('/salesorders',{method:'POST',data:{customer_id,date:day,reference_number:order,line_items,...(scopedCompanyDraft()?{notes:'NIVI QA — RAZORPAY TEST ONLY. DO NOT FULFIL.'}:{}),...(transactionFields?{custom_fields:field('order',order)}:{})}})).salesorder;
    await save({salesOrderId:id(created?.salesorder_id),stage:'sales_order_response'});verifyDoc(created,'salesorder_id');verifyField(created,'order',order);
    await save({stage:'before_invoice'});
    const invoice=(await request('/invoices/fromsalesorder',{method:'POST',query:{salesorder_id:state.salesOrderId}})).invoice;
