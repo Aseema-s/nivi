@@ -222,14 +222,15 @@ export function createZoho(env,fetcher=fetch) {
    const picture=await imageFile(p.image);
    const purchase=p.purchaseRate!==undefined?{purchase_rate:p.purchaseRate,can_be_purchased:true,...(asId(env.ZOHO_PURCHASE_ACCOUNT_ID)?{purchase_account_id:env.ZOHO_PURCHASE_ACCOUNT_ID}:{})}:{};
    const before=await listedSku(p.sku);
-   const existing=await findSku(p.sku);
-   if(!!before!==!!existing)throw new HttpError(409,'The Zoho item and variant lookup did not agree for this SKU. No change was made.');
-   if(p.intent==='create'&&existing)throw new HttpError(409,'This SKU already exists. Open the existing product to edit it.');
-   if(p.intent==='edit'&&!existing)throw new HttpError(409,'This SKU is no longer available in Zoho. Refresh the catalogue.');
-   if(existing){
-    const id=asId(existing.v.variant_id);
-    if(!id)throw new HttpError(502,'Zoho omitted a safe variant identifier');
-    if(asId(before.item_id)!==id)throw new HttpError(409,'Zoho item identifiers did not match. No change was made.');
+   if(p.intent==='create'&&before)throw new HttpError(409,'This SKU already exists. Open the existing product to edit it.');
+   if(p.intent==='edit'&&!before)throw new HttpError(409,'This SKU is no longer available in Zoho. Refresh the catalogue.');
+   if(!before&&await findSku(p.sku))throw new HttpError(409,'A Zoho product variant already uses this SKU. No change was made.');
+   if(before){
+    const id=asId(before.item_id);
+    if(!id)throw new HttpError(502,'Zoho omitted a safe item identifier');
+    const {item_variant:variant}=await request('/itemvariants/'+id);
+    if(asId(variant?.variant_id)!==id||text(variant.sku).toUpperCase()!==p.sku||variant.status==='inactive')
+     throw new HttpError(409,'Zoho did not confirm the active product variant for this SKU. No change was made.');
     await request('/itemvariants/'+id,{method:'PUT',data:{variant_name:p.name,rate:p.rate,description:p.description,...(p.unitSpecified?{unit:p.unit}:{}),...purchase},multipart:picture});
     return await confirmed('updated',p,picture,before);
    }

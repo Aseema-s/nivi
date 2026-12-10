@@ -613,6 +613,10 @@ function openProductEditor(product,details){
   event.preventDefault();
   if(save.disabled)return;
   const data=new FormData(form);data.set('intent',product?'edit':'create');
+  if(product){
+   if(String(data.get('purchaseRate')??'')===String(details?.purchaseRate??''))data.delete('purchaseRate');
+   if(String(data.get('unit')??'')===String(details?.unit??''))data.delete('unit');
+  }
   save.disabled=true;status.textContent='Saving to Zoho Books…';
   try{
    const result=await api('products',{method:'POST',body:data});
