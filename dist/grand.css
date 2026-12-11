@@ -1,10 +1,10 @@
 /* NiVi Grand preview. Loaded after the shared storefront and staff styles. */
 :root {
-  --grand-night: #261714;
-  --grand-deep: #38231f;
+  --grand-night: #2a0f09;
+  --grand-deep: #421910;
   --grand-pine: #42523a;
-  --grand-gold: #efbd9a;
-  --grand-parchment: #fcf6ed;
+  --grand-gold: #ecd495;
+  --grand-parchment: #faf7f2;
   --grand-surface: #fff7ed;
   --grand-ink: #31221e;
   --grand-muted: #695448;
@@ -18,9 +18,9 @@
   --grand-frame: min( calc(100% - clamp(2rem, 9vw, 10rem)), 92rem);
   --grand-display: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --grand-nav-ink: #412922;
-  --grand-nav-accent: #793a2b;
+  --grand-nav-accent: #7e3624;
   --grand-nav-wash: #c9856f30;
-  --grand-champagne-line: #ba845a85;
+  --grand-champagne-line: #b5902475;
   --grand-ivory-glass: linear-gradient(145deg, #fffdfaeb, #ffede1c7);
   --grand-ivory-shadow: inset 0 1px 0 #fffffff0, 0 14px 38px -19px #673b3459;
 }
@@ -36,14 +36,15 @@ body[data-nivi-page] { display: flex; flex-direction: column; min-height: 100vh;
 body[data-nivi-page] > main { flex: 1; }
 body[data-nivi-page] > header {
   padding-block: .55rem;
-  background: #2b1b16;
+  background: #2a0f09;
 }
 body[data-nivi-page] .bar {
   width: var(--grand-frame);
   margin-inline: auto;
   padding: .58rem clamp(.65rem, 2vw, 1.45rem);
   grid-template-columns: 1fr auto 1fr;
-  background: linear-gradient(115deg, #fff4e7, #f2d5c6 55%, #f9e7cb);
+  background: linear-gradient(115deg, #fff3e9f0, #fad9c8e8 55%, #f6eed9f2);
+  backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--grand-champagne-line);
   border-radius: 999px;
   box-shadow: inset 0 1px 0 #fffefa, 0 9px 24px #1309063b;
@@ -139,11 +140,11 @@ body[data-nivi-page] .bar .nivi-header-search button:focus-visible {
 
 body[data-nivi-page="index"] > main {
   background:
-    radial-gradient(ellipse at 5% 16%, #97583e65, transparent 36%),
-    radial-gradient(ellipse at 91% 41%, #bf855133, transparent 38%),
-    var(--grand-night);
-  color: #fff6e6;
-  padding: clamp(1rem, 3vw, 2.6rem) 0 0;
+    radial-gradient(ellipse at 10% 58%, #f5bea259, transparent 40%),
+    radial-gradient(ellipse at 93% 74%, #ecd4955c, transparent 36%),
+    var(--grand-parchment);
+  color: var(--grand-ink);
+  padding: 0;
 }
 body[data-nivi-page="index"] .grand-hero {
   display: grid;
@@ -151,15 +152,15 @@ body[data-nivi-page="index"] .grand-hero {
   grid-template-areas: "hero";
   gap: 0;
   align-items: stretch;
-  width: var(--grand-frame);
-  min-height: clamp(31rem, 51vw, 47rem);
-  margin-inline: auto;
+  width: 100%;
+  min-height: clamp(35rem, 58vw, 53rem);
+  margin: 0;
   padding: 0;
-  border: 1px solid var(--grand-glass-line);
-  border-radius: clamp(1.25rem, 3vw, 2.5rem);
+  border: 0;
+  border-bottom: 1px solid #b5902475;
+  border-radius: 0;
   isolation: isolate;
   background: var(--grand-night);
-  box-shadow: 0 24px 80px #10090db3;
 }
 body[data-nivi-page="index"] .grand-hero .hero-copy {
   grid-area: hero;
@@ -167,11 +168,11 @@ body[data-nivi-page="index"] .grand-hero .hero-copy {
   justify-self: start;
   align-self: center;
   width: min(calc(100% - 3rem), clamp(24rem, 44vw, 39rem));
-  margin: clamp(1.5rem, 4.5vw, 4.5rem);
+  margin: clamp(2rem, 6vw, 6rem) max(5vw, calc((100% - 84rem) / 2));
   padding: clamp(1.65rem, 3.8vw, 3.8rem);
   border: 1px solid var(--grand-glass-line);
   border-radius: clamp(1.2rem, 2.1vw, 1.9rem);
-  background: linear-gradient(135deg, #623427e0 0%, #2f1b16ed 80%);
+  background: linear-gradient(135deg, #421910ed, #5e2619c9 62%, #7e3624ac);
   box-shadow: var(--grand-glass-highlight), 0 24px 60px #10090c61;
   backdrop-filter: blur(19px) saturate(145%);
 }
@@ -217,22 +218,39 @@ body[data-nivi-page="index"] .grand-hero .hero-media::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #201518c4, #20151853 42%, transparent 70%),
-              linear-gradient(0deg, #1c141a60, transparent 32%);
+  background: linear-gradient(90deg, #2a0f09f2 0%, #2a0f09b8 38%, #42191037 100%),
+              radial-gradient(ellipse at 76% 30%, #f5bea234, transparent 62%);
+}
+body[data-nivi-page="index"] .grand-hero .hero-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  margin-bottom: .9rem;
+  padding: .42rem .8rem;
+  border: 1px solid #dfc58485;
+  border-radius: 999px;
+  background: #fad9c829;
+  color: #f7e8c0;
 }
 body[data-nivi-page="index"] .grand-hero .hero-actions { gap: .7rem; margin-top: 1.65rem; }
-body[data-nivi-page="index"] .grand-hero .hero-actions :is(.primary,.subtle) { padding: .78rem 1.05rem; }
-body[data-nivi-page="index"] .grand-hero .hero-actions .primary {
-  background-color: #e8bf91;
+body[data-nivi-page="index"] #top .grand-hero .hero-actions a:is(.primary,.subtle) {
+  padding: .85rem 1.2rem;
+  border-radius: 999px !important;
+  font-size: .78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+body[data-nivi-page="index"] #top .grand-hero .hero-actions a.primary {
+  background: #ecd495;
   color: #351e16;
 }
-body[data-nivi-page="index"] .grand-hero .hero-actions .primary:hover { background: #ffddbc; }
-body[data-nivi-page="index"] .hero.grand-hero .hero-actions a.subtle {
-  color: #fff0d0;
-  background: #ffd1b31c;
-  border: 1px solid #efbd9a55;
+body[data-nivi-page="index"] #top .grand-hero .hero-actions a.primary:hover { background: #f8e5b3; }
+body[data-nivi-page="index"] #top .grand-hero .hero-actions a.subtle {
+  color: #fff4e6;
+  background: #fad9c824;
+  border: 1px solid #dfc5848a;
 }
-body[data-nivi-page="index"] .hero.grand-hero .hero-actions a.subtle:hover { background: #ffd1b33b; }
+body[data-nivi-page="index"] #top .grand-hero .hero-actions a.subtle:hover { background: #fad9c839; }
 .grand-paths {
   display: grid;
   width: var(--grand-frame);
@@ -270,15 +288,20 @@ body[data-nivi-page="index"] :is(.nivi-shelves,.nivi-picks > .nivi-shelves) {
   margin-inline: auto;
   padding-inline: 0;
 }
-body[data-nivi-page="index"] .nivi-section-top h2 { color: #fff3da; }
+body[data-nivi-page="index"] .nivi-section-top h2 {
+  color: var(--grand-night);
+  font-family: var(--grand-display);
+}
+body[data-nivi-page="index"] .nivi-section-top .eyebrow { color: var(--grand-nav-accent); }
 body[data-nivi-page="index"] .nivi-section-top .nivi-text-link {
-  color: #f3d8a7;
-  background: #efbd9a15;
-  border: 1px solid #efbd9a38;
+  color: var(--grand-nav-accent);
+  background: #fffaf3d9;
+  border: 1px solid var(--grand-champagne-line);
 }
 body[data-nivi-page="index"] .nivi-picks {
-  background: radial-gradient(ellipse at 80% 100%, #39403267, transparent 60%), linear-gradient(0deg,#2b1e23,var(--grand-night));
-  border-color: #d4b57933;
+  background: radial-gradient(ellipse at 17% 18%, #fad9c899, transparent 55%),
+              linear-gradient(140deg,#fcf9f0,#f3e9d8);
+  border-color: #b5902440;
 }
 body[data-nivi-page="index"] .nivi-fabric {
   border: 1px solid #e5c58a49;
@@ -320,7 +343,7 @@ body[data-nivi-page="index"] .nivi-pick {
   overflow: visible;
   box-shadow: 0 7px 0 -2px var(--pick-back),
               0 14px 0 -5px var(--pick-back-deep),
-              0 19px 28px -10px #0c080ac4;
+              0 19px 28px -10px #532d2752;
 }
 body[data-nivi-page="index"] .nivi-pick:nth-child(4n + 2) {
   --pick-surface: #deeee9;
@@ -344,8 +367,9 @@ body[data-nivi-page="index"] .nivi-pick:nth-child(4n + 4) {
   --pick-back-deep: #6d5135;
 }
 body[data-nivi-page="index"] .nivi-pick img {
-  aspect-ratio: 1;
-  border-radius: clamp(.57rem, 1.35vw, 1rem);
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--grand-champagne-line);
+  border-radius: 48% 48% .8rem .8rem / 28% 28% .8rem .8rem;
   background: var(--pick-surface);
   transform: none;
 }
@@ -386,7 +410,7 @@ body[data-nivi-page="index"] .nivi-pick:is(:hover,:focus-visible) {
   border-color: var(--pick-accent);
   box-shadow: 0 9px 0 -2px var(--pick-back),
               0 17px 0 -5px var(--pick-back-deep),
-              0 25px 34px -10px #0c080ade;
+              0 25px 34px -10px #532d276b;
 }
 
 body[data-nivi-page] .boutique-footer {
@@ -493,22 +517,25 @@ body[data-nivi-page="story"] .nivi-about-story p:not(.eyebrow) { color: #f6e4db;
 
 body[data-nivi-page="collections"] .grand-collection-heading {
   display: grid;
-  align-content: end;
-  min-height: clamp(12.5rem, 20vw, 18rem);
-  padding: clamp(1.35rem, 5vw, 4rem);
-  margin-bottom: clamp(1.05rem, 2.7vw, 2rem);
-  border-radius: clamp(1.25rem, 3vw, 2.25rem);
-  border: 1px solid #925e51;
-  background: linear-gradient(90deg, #2a1c21 15%, #2a1c21f0 41%, #2a1c212a 94%),
-              url("photos/sc-038.jpg") right 48% / 67% auto no-repeat, var(--grand-deep);
-  box-shadow: var(--grand-lift-shadow);
+  place-items: center;
+  text-align: center;
+  min-height: clamp(10rem, 19vw, 16rem);
+  padding: clamp(1rem, 3.5vw, 3rem);
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
+  background: radial-gradient(ellipse at 50% 10%, #f5bea254, transparent 70%);
 }
-body[data-nivi-page="collections"] .grand-collection-heading .eyebrow { color: var(--grand-gold); }
+body[data-nivi-page="collections"] .grand-collection-heading::after {
+  content: "";
+  width: min(8rem, 35%);
+  height: 1px;
+  margin-top: 1.1rem;
+  background: linear-gradient(90deg, transparent, #b59024, transparent);
+}
+body[data-nivi-page="collections"] .grand-collection-heading .eyebrow { color: var(--grand-nav-accent); }
 body[data-nivi-page="collections"] .grand-collection-heading #collection-title {
-  max-width: 12ch;
   margin: 0;
-  font-size: clamp(2.65rem, 6vw, 6.3rem);
-  color: #fff3e6;
+  font-size: clamp(2.65rem, 5.7vw, 5.2rem);
+  color: var(--grand-night);
 }
 body[data-nivi-page="collections"] .collection .controls {
   grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
@@ -556,6 +583,31 @@ body[data-nivi-page="collections"] .collection :is(#reset,.filter-chip):is(:hove
   border-color: #a26350;
 }
 body[data-nivi-page="collections"] .collection .grid { gap: clamp(.7rem, 2vw, 1.65rem); }
+body[data-nivi-page="collections"] .collection .card {
+  padding: clamp(.35rem, 1vw, .9rem);
+  border-color: var(--grand-champagne-line);
+}
+body[data-nivi-page="collections"] .collection .card-media .image-button {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--grand-champagne-line);
+  border-radius: 48% 48% .8rem .8rem / 29% 29% .8rem .8rem;
+}
+body[data-nivi-page="collections"] .collection .card-media img { aspect-ratio: 4 / 5; }
+body[data-nivi-page="collections"] .collection .card-media .heart {
+  background-color: #fff7ef;
+  border-color: var(--grand-champagne-line);
+  color: var(--grand-nav-accent);
+}
+body[data-nivi-page="collections"] .collection .card-media .heart[aria-pressed="true"] {
+  background-color: var(--grand-nav-accent);
+  color: #fff4e6;
+}
+body[data-nivi-page="collections"] .collection .card-info .add:not(:disabled) {
+  background-color: var(--grand-nav-accent);
+  border-color: var(--grand-nav-accent);
+  color: #fff8ec;
+}
 body[data-nivi-page="collections"] .collection .card-info .price { color: #6d473a; }
 
 @media (max-width: 760px) {
@@ -568,13 +620,6 @@ body[data-nivi-page="collections"] .collection .card-info .price { color: #6d473
 @media (max-width: 380px) {
   body[data-nivi-page="collections"] .collection .controls { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 500px) {
-  body[data-nivi-page="collections"] .grand-collection-heading {
-    background: linear-gradient(90deg, #2a1c21f5 5%, #2a1c219e 72%, #2a1c214d),
-                url("photos/sc-038.jpg") right 43% / cover no-repeat, var(--grand-deep);
-  }
-}
-
 body[data-nivi-page] :is(.collection,.bag-page) { width: var(--grand-frame); max-width: 92rem; padding-inline: 0; }
 body[data-nivi-page] .bag-page { max-width: 72rem; }
 body[data-nivi-page] :is(.collection h2,.bag-page h1,.nivi-product-info h1,#stylist-title) {
@@ -682,15 +727,15 @@ body[data-nivi-page="index"] .grand-hero {
   body[data-nivi-page="index"] .grand-hero .hero-copy {
     grid-area: copy;
     justify-self: center;
-    width: calc(100% - 1.3rem);
-    margin: -1.75rem 0 .65rem;
+    width: calc(100% - 1.8rem);
+    margin: -2.45rem 0 1rem;
     padding: 1.3rem 1rem 1.4rem;
   }
   body[data-nivi-page="index"] .grand-hero h1 { font-size: clamp(2.85rem, 12.5vw, 4.5rem); }
   body[data-nivi-page="index"] .grand-hero .hero-media { grid-area: photo; aspect-ratio: 1.16; }
   body[data-nivi-page="index"] .grand-hero .hero-media img { object-position: 71% 40%; }
   body[data-nivi-page="index"] .grand-hero .hero-media::after {
-    background: linear-gradient(0deg, #27191ce3, transparent 45%);
+    background: linear-gradient(0deg, #2a0f09dc, transparent 56%);
   }
   .grand-paths { grid-template-columns: 1fr; gap: .65rem; }
   .grand-path { padding: 1rem; }
