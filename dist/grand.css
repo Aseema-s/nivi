@@ -57,25 +57,32 @@ body[data-nivi-page] .bar nav a {
 }
 body[data-nivi-page] .bar nav a[aria-current="page"] { background: #efbd9a20; color: #f6d9a4; }
 body[data-nivi-page] .bar nav a:is(:hover,:focus-visible) { color: #ffe3ad; }
-body[data-nivi-page] .bar .actions > button { color: #fff0ce; }
-body[data-nivi-page] .bar .actions > button:is(:hover,:focus-visible) {
-  background: #efbd9a24;
-  border-color: #efbd9a55;
+body[data-nivi-page] .bar .actions > :is(#saved,#bag) {
+  border-radius: 50%;
   color: #fff0ce;
 }
-body[data-nivi-page] .bar .actions > button span { background: var(--grand-gold); color: #15251d; }
-body[data-nivi-page] .bar .actions > #bag {
-  border-radius: 50%;
-}
-body[data-nivi-page] .bar .actions > #bag:is(:hover,:active,:focus-visible) {
+body[data-nivi-page] .bar .actions > :is(#saved,#bag):is(:hover,:active,:focus-visible) {
   background: transparent;
   border-color: transparent;
   color: var(--grand-gold);
   transform: none;
 }
-body[data-nivi-page] .bar .actions > #bag:focus-visible {
+body[data-nivi-page] .bar .actions > :is(#saved,#bag):focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px var(--grand-gold);
+}
+body[data-nivi-page] .bar .actions > :is(#saved,#bag) span {
+  background: var(--grand-gold);
+  color: #312019;
+}
+body[data-nivi-page] .bar .actions > #saved[aria-pressed="true"] .nivi-nav-icon { fill: var(--grand-gold); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body[data-nivi-page] .bar .actions > :is(#saved,#bag) .nivi-nav-icon {
+    transition: transform .24s var(--grand-ease), color .2s ease;
+  }
+  body[data-nivi-page] .bar .actions > :is(#saved,#bag):hover .nivi-nav-icon {
+    transform: scale(1.12);
+  }
 }
 body[data-nivi-page] .bar .nivi-header-search {
   background: #f5d5960d;
@@ -313,7 +320,8 @@ body[data-nivi-page] .boutique-footer nav {
 }
 body[data-nivi-page] .boutique-footer nav :is(a,button) { --nav-wash: #ead29e; color: #fff4e8; }
 body[data-nivi-page] .boutique-footer nav :is(a,button):is(:hover,:focus-visible) { color: #30221d; }
-body[data-nivi-page] .boutique-footer nav a[href="admin.html"] {
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"],
+body.nivi-admin .signin .signin-card :is(.signin-back,.demo-entry) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -326,12 +334,14 @@ body[data-nivi-page] .boutique-footer nav a[href="admin.html"] {
   font-weight: 650;
 }
 body[data-nivi-page] .boutique-footer nav a[href="admin.html"]::before { content: none; }
-body[data-nivi-page] .boutique-footer nav a[href="admin.html"]:is(:hover,:focus-visible) {
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"]:is(:hover,:focus-visible),
+body.nivi-admin .signin .signin-card :is(.signin-back,.demo-entry):is(:hover,:focus-visible) {
   background: var(--grand-gold);
   border-color: var(--grand-gold);
   color: #30221d;
 }
-body[data-nivi-page] .boutique-footer nav a[href="admin.html"]:focus-visible {
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"]:focus-visible,
+body.nivi-admin .signin .signin-card :is(.signin-back,.demo-entry):focus-visible {
   outline: 2px solid #ffe8d5;
   outline-offset: 3px;
 }
@@ -527,12 +537,23 @@ body.nivi-admin :is(.admin-masthead,.sidebar) {
   border-color: #c9ad7250;
 }
 body.nivi-admin .signin {
+  position: relative;
+  isolation: isolate;
   background: radial-gradient(ellipse at 25% 18%, #8d554b9c, transparent 52%),
               radial-gradient(ellipse at 90% 90%, #59634a9e, transparent 62%),
               var(--grand-night);
 }
+body.nivi-admin .signin::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("photos/sc-042.jpg") center 54% / cover no-repeat;
+  opacity: .2;
+  pointer-events: none;
+}
 body.nivi-admin .signin .signin-card {
-  background: linear-gradient(135deg, #965c514d, #3e2b30b5);
+  background: linear-gradient(135deg, #5c383bdc, #2a1c21ed);
   backdrop-filter: blur(18px) saturate(120%);
   box-shadow: var(--grand-glass-highlight), 0 24px 60px #10090c61;
   color: #fff3db;
@@ -542,6 +563,12 @@ body.nivi-admin .signin .signin-card {
 body.nivi-admin :is(.view .card,.stat,.tablewrap,#detail) { border-color: var(--grand-line); border-radius: .95rem; }
 body.nivi-admin :is(.view .card,.stat,.tablewrap) { background: var(--grand-surface); }
 body.nivi-admin .main > .top { background: #f8f1e4; border-color: var(--grand-line); }
+body.nivi-admin .signin-card :is(.kicker,.status) { color: #ffe5cf; }
+body.nivi-admin .signin-card h1 {
+  color: #fff4e8;
+  font-family: var(--grand-display);
+}
+body.nivi-admin .signin .signin-card .signin-back { margin-top: .75rem; text-decoration: none; }
 body.nivi-admin .nivi-google { color-scheme: light; }
 
 @media (max-width: 880px) {
