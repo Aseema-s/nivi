@@ -64,6 +64,19 @@ body[data-nivi-page] .bar .actions > button:is(:hover,:focus-visible) {
   color: #fff0ce;
 }
 body[data-nivi-page] .bar .actions > button span { background: var(--grand-gold); color: #15251d; }
+body[data-nivi-page] .bar .actions > #bag {
+  border-radius: 50%;
+}
+body[data-nivi-page] .bar .actions > #bag:is(:hover,:active,:focus-visible) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--grand-gold);
+  transform: none;
+}
+body[data-nivi-page] .bar .actions > #bag:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--grand-gold);
+}
 body[data-nivi-page] .bar .nivi-header-search {
   background: #f5d5960d;
   border: 1px solid #e5ca8c50;
@@ -277,14 +290,51 @@ body[data-nivi-page="index"] .nivi-pick-detail { color: #f6e5c8; padding-inline:
 body[data-nivi-page="index"] :is(.nivi-fabric,.nivi-pick):is(:hover,:focus-visible) { border-color: #efbd9a; }
 
 body[data-nivi-page] .boutique-footer {
-  padding: clamp(1.6rem, 4.5vw, 3.5rem) max(1rem, 4.5vw);
-  background: radial-gradient(ellipse at 8% 100%, #755048, transparent 50%), var(--grand-deep);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2rem, 5.5vw, 4.7rem) max(1rem, 4.5vw);
+  background: radial-gradient(ellipse at 8% 100%, #5b3839, transparent 60%), var(--grand-deep);
   border-top: 1px solid #e0c18a44;
 }
+body[data-nivi-page] .boutique-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("photos/sc-042.jpg") center 54% / cover no-repeat;
+  opacity: .2;
+  pointer-events: none;
+}
 body[data-nivi-page] .boutique-footer .wordmark { color: #f1d39d; font-size: clamp(2.6rem, 5vw, 4rem); }
-body[data-nivi-page] .boutique-footer nav { gap: .8rem 1.45rem; }
-body[data-nivi-page] .boutique-footer nav :is(a,button) { --nav-wash: #ead29e; color: #e5e6cf; }
-body[data-nivi-page] .boutique-footer nav :is(a,button):is(:hover,:focus-visible) { color: #24392e; }
+body[data-nivi-page] .boutique-footer nav {
+  align-items: center;
+  gap: .85rem 1.4rem;
+}
+body[data-nivi-page] .boutique-footer nav :is(a,button) { --nav-wash: #ead29e; color: #fff4e8; }
+body[data-nivi-page] .boutique-footer nav :is(a,button):is(:hover,:focus-visible) { color: #30221d; }
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.7rem;
+  padding: .48rem 1rem;
+  border: 1px solid #f1c4a26e;
+  border-radius: .85rem;
+  background: #2a1c21cf;
+  color: #ffe5cf;
+  font-weight: 650;
+}
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"]::before { content: none; }
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"]:is(:hover,:focus-visible) {
+  background: var(--grand-gold);
+  border-color: var(--grand-gold);
+  color: #30221d;
+}
+body[data-nivi-page] .boutique-footer nav a[href="admin.html"]:focus-visible {
+  outline: 2px solid #ffe8d5;
+  outline-offset: 3px;
+}
 
 body[data-nivi-page]:not([data-nivi-page="index"]) > main {
   background: radial-gradient(ellipse at 90% 5%, #eab69d82, transparent 39%),
