@@ -293,35 +293,41 @@ body[data-nivi-page]:not([data-nivi-page="index"]) > main {
 }
 /* About and Collections use the same copper and plum surfaces. */
 body[data-nivi-page="story"] .nivi-about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: var(--grand-frame);
+  min-height: clamp(26rem, 52vw, 44rem);
   margin: clamp(1rem, 4vw, 4rem) auto;
-  padding: clamp(.75rem, 2vw, 1.3rem);
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: 0;
-  align-items: stretch;
+  padding: clamp(1.1rem, 6vw, 6rem);
   border: 1px solid #ac7968;
   border-radius: clamp(1.25rem, 3vw, 2.25rem);
-  background: radial-gradient(ellipse at 95% 5%, #6d413e 0%, transparent 55%), var(--grand-deep);
+  background: var(--grand-deep);
   box-shadow: var(--grand-lift-shadow);
   color: var(--grand-surface);
 }
 body[data-nivi-page="story"] .nivi-about::before { display: none; }
 .nivi-about .grand-story-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   width: 100%;
-  min-height: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: clamp(.85rem, 2.3vw, 1.5rem);
+  height: 100%;
   object-fit: cover;
-  object-position: 48% 53%;
+  object-position: center 46%;
+  opacity: .28;
+  pointer-events: none;
 }
 body[data-nivi-page="story"] .nivi-about-story {
   align-self: center;
-  max-width: 50rem;
-  margin: clamp(1rem, 3.5vw, 3.3rem);
-  padding: clamp(1.2rem, 3vw, 2.6rem);
+  width: min(100%, 48rem);
+  margin: 0;
+  padding: clamp(1.2rem, 4vw, 3.1rem);
   border: 1px solid var(--grand-glass-line);
   border-radius: var(--grand-radius);
-  background: linear-gradient(145deg, #8e625b4f, #4b33354d);
+  background: linear-gradient(115deg, #291a21c4, #291a2199);
   box-shadow: var(--grand-glass-highlight);
 }
 body[data-nivi-page="story"] .nivi-about-story h2 {
@@ -404,9 +410,7 @@ body[data-nivi-page="collections"] .collection .card-info .price { color: #6d473
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   body[data-nivi-page="collections"] .collection .controls label:first-child { grid-column: 1 / -1; }
-  body[data-nivi-page="story"] .nivi-about { grid-template-columns: minmax(0, 1fr); }
-  .nivi-about .grand-story-photo { min-height: 0; aspect-ratio: 4 / 3; }
-  body[data-nivi-page="story"] .nivi-about-story { margin: .75rem 0 0; }
+  .nivi-about .grand-story-photo { object-position: 53% center; }
 }
 @media (max-width: 380px) {
   body[data-nivi-page="collections"] .collection .controls { grid-template-columns: minmax(0, 1fr); }
