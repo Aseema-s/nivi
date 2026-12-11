@@ -20,6 +20,7 @@ import {storeContent} from './store-content.mjs';
 import {createCustomers,validateAddress} from './customer.mjs';
 import {createCustomerProfiles,createShipmentTracking,trackingResponse} from './customer-records.mjs';
 import {createOwnerInvoiceAlert} from './owner-invoice-alert.mjs';
+import {createAdminInvoiceEmail} from './admin-invoice-email.mjs';
 const env=process.env;
 const port=Number(env.PORT||8787),host=env.HOST||'127.0.0.1',origin=env.SITE_ORIGIN||env.RENDER_EXTERNAL_URL||'http://localhost:'+port;
 const web=new URL(origin);
@@ -58,8 +59,13 @@ const zoho=hasBooks?createZoho(env):null;
 const isCompanyOrg=zoho?.organizationId==='60097612128';
 const isTestOrg=!!zoho&&!isCompanyOrg&&!!env.ZOHO_TEST_ORG_ID&&zoho.organizationId===env.ZOHO_TEST_ORG_ID;
 const ownerInvoiceAlert=isTestOrg?createOwnerInvoiceAlert({url:env.NIVI_OWNER_INVOICE_WEBHOOK_URL,token:env.NIVI_OWNER_INVOICE_WEBHOOK_TOKEN,organizationId:zoho.organizationId,ledger}):null;
+const adminInvoiceEmail=isCompanyOrg?createAdminInvoiceEmail({
+ apiKey:env.NIVI_RESEND_API_KEY,from:env.NIVI_INVOICE_EMAIL_FROM,
+ to:env.NIVI_INVOICE_ADMIN_EMAIL||env.ADMIN_EMAILS?.trim(),zoho,ledger
+}):null;
 async function notifyOwner(receipt){
  try{await ownerInvoiceAlert?.(receipt)}catch{console.warn('Owner invoice webhook delivery needs review.')}
+ try{await adminInvoiceEmail?.(receipt)}catch{console.warn('Admin invoice email delivery needs review.')}
 }
 const companyDraftCheckout=isCompanyOrg&&env.NIVI_A4_TEST_CHECKOUT==='true';
 const keepDraftInvoice=companyDraftCheckout||env.NIVI_ZOHO_DRAFT_INVOICES==='true';
