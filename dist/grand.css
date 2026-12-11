@@ -66,15 +66,48 @@ body[data-nivi-page] .bar .actions > button:is(:hover,:focus-visible) {
 body[data-nivi-page] .bar .actions > button span { background: var(--grand-gold); color: #15251d; }
 body[data-nivi-page] .bar .nivi-header-search {
   background: #f5d5960d;
-  border-color: #e5ca8c50;
+  border: 1px solid #e5ca8c50;
+  border-radius: 999px;
+  color: #fff1cd;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+body[data-nivi-page] .bar .nivi-header-search:hover {
+  background: #f1c4aa22;
+  border-color: #efbd9a9e;
+}
+body[data-nivi-page] .bar .nivi-header-search:focus-within {
+  background: #f1c4aa22;
+  border-color: var(--grand-gold);
+  outline: none;
+  box-shadow: 0 0 0 2px #efbd9a7d;
+}
+body[data-nivi-page] .bar .nivi-header-search #headerSearchInput {
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
   color: #fff1cd;
 }
-body[data-nivi-page] .bar .nivi-header-search input {
-  background: transparent;
-  color: #fff1cd;
+body[data-nivi-page] .bar .nivi-header-search #headerSearchInput:focus {
+  outline: none;
+  box-shadow: none;
 }
 body[data-nivi-page] .bar .nivi-header-search input::placeholder { color: #cfc3aa; }
-body[data-nivi-page] .bar .nivi-header-search button { color: #f1d39d; }
+body[data-nivi-page] .bar .nivi-header-search button {
+  top: 50%;
+  transform: translateY(-50%);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #f1d39d;
+}
+body[data-nivi-page] .bar .nivi-header-search button:is(:hover,:focus-visible) {
+  background: #f1c4aa32;
+  color: #ffe7c7;
+  outline: none;
+}
+body[data-nivi-page] .bar .nivi-header-search button:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--grand-gold);
+}
 
 body[data-nivi-page="index"] > main {
   background:
@@ -258,6 +291,133 @@ body[data-nivi-page]:not([data-nivi-page="index"]) > main {
               radial-gradient(ellipse at 5% 46%, #ecd4bd86, transparent 45%),
               var(--grand-parchment);
 }
+/* About and Collections use the same copper and plum surfaces. */
+body[data-nivi-page="story"] .nivi-about {
+  width: var(--grand-frame);
+  margin: clamp(1rem, 4vw, 4rem) auto;
+  padding: clamp(.75rem, 2vw, 1.3rem);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid #ac7968;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  background: radial-gradient(ellipse at 95% 5%, #6d413e 0%, transparent 55%), var(--grand-deep);
+  box-shadow: var(--grand-lift-shadow);
+  color: var(--grand-surface);
+}
+body[data-nivi-page="story"] .nivi-about::before { display: none; }
+.nivi-about .grand-story-photo {
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(.85rem, 2.3vw, 1.5rem);
+  object-fit: cover;
+  object-position: 48% 53%;
+}
+body[data-nivi-page="story"] .nivi-about-story {
+  align-self: center;
+  max-width: 50rem;
+  margin: clamp(1rem, 3.5vw, 3.3rem);
+  padding: clamp(1.2rem, 3vw, 2.6rem);
+  border: 1px solid var(--grand-glass-line);
+  border-radius: var(--grand-radius);
+  background: linear-gradient(145deg, #8e625b4f, #4b33354d);
+  box-shadow: var(--grand-glass-highlight);
+}
+body[data-nivi-page="story"] .nivi-about-story h2 {
+  font: normal clamp(2.5rem, 5vw, 5rem)/.97 var(--grand-display);
+  letter-spacing: -.055em;
+  color: #fff4e8;
+}
+body[data-nivi-page="story"] .nivi-about-story :is(.eyebrow,h2 em) { color: var(--grand-gold); }
+body[data-nivi-page="story"] .nivi-about-story p:not(.eyebrow) { color: #f6e4db; }
+
+body[data-nivi-page="collections"] .grand-collection-heading {
+  display: grid;
+  align-content: end;
+  min-height: clamp(12.5rem, 20vw, 18rem);
+  padding: clamp(1.35rem, 5vw, 4rem);
+  margin-bottom: clamp(1.05rem, 2.7vw, 2rem);
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid #925e51;
+  background: linear-gradient(90deg, #2a1c21 15%, #2a1c21f0 41%, #2a1c212a 94%),
+              url("photos/sc-038.jpg") right 48% / 67% auto no-repeat, var(--grand-deep);
+  box-shadow: var(--grand-lift-shadow);
+}
+body[data-nivi-page="collections"] .grand-collection-heading .eyebrow { color: var(--grand-gold); }
+body[data-nivi-page="collections"] .grand-collection-heading #collection-title {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.65rem, 6vw, 6.3rem);
+  color: #fff3e6;
+}
+body[data-nivi-page="collections"] .collection .controls {
+  grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: .85rem clamp(.85rem, 1.9vw, 1.5rem);
+  padding: clamp(.9rem, 2.3vw, 1.55rem);
+  max-width: none;
+  background: #fff9f1d9;
+  border: 1px solid var(--grand-line);
+  border-radius: var(--grand-radius);
+  box-shadow: 0 12px 30px #63392b17, inset 0 1px 0 #fffdf9;
+}
+body[data-nivi-page="collections"] .collection .controls label {
+  min-width: 0;
+  color: var(--grand-ink);
+}
+body[data-nivi-page="collections"] .collection .controls :is(input, select) {
+  width: 100%;
+  min-height: 2.85rem;
+  margin-top: .42rem;
+  border: 1px solid #c5a693;
+  border-radius: .9rem;
+  color: var(--grand-ink);
+  background-color: #fffaf4;
+}
+body[data-nivi-page="collections"] .collection .controls :is(#search, #material, #sort):focus {
+  border-color: var(--grand-focus);
+  outline: none;
+  box-shadow: 0 0 0 2px #a35c4588;
+}
+body[data-nivi-page="collections"] .collection .results {
+  margin-block: 1.25rem .85rem;
+  padding-inline: .2rem;
+  color: var(--grand-muted);
+}
+body[data-nivi-page="collections"] .collection :is(#reset,.filter-chip) {
+  min-height: 2.65rem;
+  padding: .5rem .85rem;
+  color: #643b31;
+  background: #f5e1d6;
+  border: 1px solid #cdae9c;
+}
+body[data-nivi-page="collections"] .collection :is(#reset,.filter-chip):is(:hover,:focus-visible) {
+  background: #eed2c4;
+  border-color: #a26350;
+}
+body[data-nivi-page="collections"] .collection .grid { gap: clamp(.7rem, 2vw, 1.65rem); }
+body[data-nivi-page="collections"] .collection .card-info .price { color: #6d473a; }
+
+@media (max-width: 760px) {
+  body[data-nivi-page="collections"] .collection .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-nivi-page="collections"] .collection .controls label:first-child { grid-column: 1 / -1; }
+  body[data-nivi-page="story"] .nivi-about { grid-template-columns: minmax(0, 1fr); }
+  .nivi-about .grand-story-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  body[data-nivi-page="story"] .nivi-about-story { margin: .75rem 0 0; }
+}
+@media (max-width: 380px) {
+  body[data-nivi-page="collections"] .collection .controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+  body[data-nivi-page="collections"] .grand-collection-heading {
+    background: linear-gradient(90deg, #2a1c21f5 5%, #2a1c219e 72%, #2a1c214d),
+                url("photos/sc-038.jpg") right 43% / cover no-repeat, var(--grand-deep);
+  }
+}
+
 body[data-nivi-page] :is(.collection,.bag-page) { width: var(--grand-frame); max-width: 92rem; padding-inline: 0; }
 body[data-nivi-page] .bag-page { max-width: 72rem; }
 body[data-nivi-page] :is(.collection h2,.bag-page h1,.nivi-product-info h1,#stylist-title) {
@@ -362,14 +522,6 @@ body[data-nivi-page="index"] .grand-hero {
   body[data-nivi-page] .card { border-radius: .85rem; }
 }
 
-body[data-nivi-page] :is(.bar .nivi-header-search, .controls input, .controls select):focus-within {
-  border-color: var(--grand-focus);
-  outline: 2px solid var(--grand-focus);
-  outline-offset: 3px;
-}
-body[data-nivi-page] .bar .nivi-header-search:focus-within { --grand-focus: #efbd9a; }
-body[data-nivi-page] .bar .nivi-header-search input:focus { box-shadow: none; }
-body[data-nivi-page] .controls :is(input, select):focus { box-shadow: none; }
 body[data-nivi-page] :is(.grand-path,.nivi-fabric,.nivi-pick,.hero-actions a):focus-visible {
   outline: 2px solid #ffccaa;
   outline-offset: 3px;
