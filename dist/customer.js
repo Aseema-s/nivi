@@ -182,7 +182,8 @@
   row.append(box);
  }
  async function showOrders(){
-  const body=modal('My orders','Your order history.'),marker=orderLoading();body.append(marker);
+  const body=modal('My orders','Your order history.'),marker=orderLoading();
+  body.classList.add('nivi-orders-content');body.append(marker);
   try{
    const data=await api('customer/orders');
    if(!customer)try{customer=await api('customer/session')}catch{}

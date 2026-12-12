@@ -1133,3 +1133,147 @@ body[data-nivi-page="match"] #stylistForm #photoStatus[data-warning="true"] { co
   body[data-nivi-page="match"] #stylistForm .stylist-fields { grid-template-columns: minmax(0,1fr); }
   body[data-nivi-page="match"] #stylistForm #checkPhoto { width: 100%; }
 }
+
+/* Order history uses NiVi’s bronze glass, woven silk and ivory surfaces. */
+body[data-nivi-page] #panel:has(.nivi-orders-content) {
+  width: min(calc(100% - 1.25rem), 49rem);
+  max-height: min(88dvh, 52rem);
+  padding: 0;
+  border-color: #b68a5c;
+  border-radius: 1.35rem;
+  background: #fbede1;
+  color: var(--grand-ink);
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) #close {
+  top: .8rem;
+  right: .85rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e7c28c;
+  border-radius: 50%;
+  background: #fff0d8ed;
+  color: #5b2c2d;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) #close:hover { background: #fff9e9; }
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner {
+  min-height: 0;
+  padding: clamp(1.15rem,4vw,2.55rem) 4.25rem clamp(1.2rem,3vw,2rem) clamp(1.15rem,4vw,2.55rem);
+  border-bottom: 1px solid #c79a69;
+  background: #481d21;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner::before {
+  inset: 0;
+  opacity: .62;
+  background: var(--atelier-silk) right 42% / cover no-repeat;
+  transform: none;
+  animation: none;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner::after {
+  background: var(--grand-paisley) right top / 9rem,
+              linear-gradient(90deg,#3c1a21fa,#4e2325d0 47%,#50232642);
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner .eyebrow { color: #f2cd97; }
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner h2 {
+  font: 600 clamp(2.55rem,7vw,4.05rem)/.95 var(--grand-display);
+  margin: 0 0 .35rem;
+  color: #fff5e6;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-orders-content {
+  padding: clamp(.9rem,3.5vw,2rem);
+  background: var(--grand-paisley) center / 8rem,
+              radial-gradient(ellipse at 89% 13%,#f3c89f63,transparent 56%), #fbefe3;
+}
+body[data-nivi-page] .nivi-orders-content > p:first-child {
+  margin: 0 0 .9rem;
+  font-size: .78rem;
+  font-weight: 650;
+  color: #6e3f3d;
+}
+body[data-nivi-page] .nivi-orders-content .order-history-row {
+  margin: 0 0 .85rem;
+  padding: clamp(.8rem,2.5vw,1.35rem);
+  border: 1px solid #d6b896;
+  border-radius: 1rem;
+  background: var(--atelier-glass);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: var(--atelier-shadow);
+}
+body[data-nivi-page] .nivi-orders-content .order-history-row:last-child { margin-bottom: 0; }
+body[data-nivi-page] .nivi-orders-content .order-history-row > strong {
+  color: #552634;
+  font-family: var(--grand-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+body[data-nivi-page] .nivi-orders-content .order-history-row > p { font-size: .87rem; }
+body[data-nivi-page] .nivi-orders-content .nivi-order-progress { gap: .35rem; }
+body[data-nivi-page] .nivi-orders-content .nivi-order-progress li {
+  border-color: #d0ac91;
+  background: #fff6ed;
+  color: #654745;
+  font-size: .72rem;
+}
+body[data-nivi-page] .nivi-orders-content .nivi-order-progress li[data-complete] {
+  background: #f4e1cf;
+  color: #5e3751;
+}
+body[data-nivi-page] .nivi-orders-content .nivi-order-progress li[aria-current="step"] {
+  background: var(--grand-wine);
+  border-color: var(--grand-wine);
+  color: #fff6ec;
+}
+body[data-nivi-page] .nivi-orders-content .nivi-receipt-lines {
+  border-top: 1px solid #dcbfa3;
+  padding-top: .55rem;
+  font-size: .86rem;
+}
+body[data-nivi-page] .nivi-orders-content .nivi-courier-card {
+  border-color: #d5b599;
+  background: #fcf0e3;
+}
+
+body.nivi-admin .test-register :is(th,td) { padding: .65rem .72rem; }
+body.nivi-admin .test-register :is(th,td):first-child,
+body.nivi-admin .test-register td:nth-child(4) { white-space: nowrap; }
+body.nivi-admin .test-register .test-register-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .34rem;
+  min-height: 2rem;
+  white-space: nowrap;
+  padding: .25rem .55rem;
+  background: #fff7ec;
+  border: 1px solid #bc927b;
+  border-radius: .46rem !important;
+  color: #622d40;
+  font-size: .74rem;
+  font-weight: 650;
+}
+body.nivi-admin .test-register .test-register-copy:is(:hover,:focus-visible) {
+  background: #f6e0e4;
+  border-color: #9c586a;
+}
+body.nivi-admin .test-register .test-register-copy::before {
+  content: "⧉";
+  font-size: .94rem;
+  line-height: 1;
+}
+body.nivi-admin .test-register .test-register-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(24rem,calc(100vw - 1rem));
+  padding: .38rem .55rem;
+  border: 1px solid #b78b78;
+  border-radius: .48rem;
+  background: #47242d;
+  color: #fff3e6;
+  box-shadow: 0 6px 16px #31192335;
+  font-size: .71rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

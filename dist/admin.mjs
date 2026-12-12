@@ -382,9 +382,46 @@ function openOrder(o){
  const fields=add(el('div','','order-form'),field('Delivery status',s));
  fields.append(commit,message);b.append(fields);
 }
+function paymentCopyCell(value,label,tooltip){
+ if(!value||value==='—')return '—';
+ const control=el('button',label==='automation log'?'Copy log':'Copy','test-register-copy');
+ control.type='button';
+ control.setAttribute('aria-label','Copy '+label);
+ control.setAttribute('aria-description',value);
+ const hide=()=>{if(typeof tooltip.hidePopover==='function'&&tooltip.matches(':popover-open'))tooltip.hidePopover()};
+ const preview=()=>{
+  if(typeof tooltip.showPopover!=='function'){control.title=value;return}
+  tooltip.textContent=value;
+  if(!tooltip.matches(':popover-open'))tooltip.showPopover();
+  const target=control.getBoundingClientRect(), box=tooltip.getBoundingClientRect(), margin=8;
+  const left=Math.max(margin,Math.min(target.left+(target.width-box.width)/2,innerWidth-box.width-margin));
+  const above=target.top-box.height-6;
+  tooltip.style.left=left+'px';
+  tooltip.style.top=(above>=margin?above:target.bottom+6)+'px';
+ };
+ control.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')preview()});
+ control.addEventListener('pointerleave',()=>{if(document.activeElement!==control)hide()});
+ control.addEventListener('focus',preview);
+ control.addEventListener('blur',hide);
+ control.addEventListener('keydown',event=>{if(event.key==='Escape')hide()});
+ control.addEventListener('click',async()=>{
+  try{
+   await navigator.clipboard.writeText(value);
+   hide();
+   toast('Copied '+label+'.');
+  }catch{
+   window.prompt('Copy '+label+':',value);
+   hide();
+  }
+ });
+ return control;
+}
+
 function testPaymentRegister(kind='invoices'){
  const panel=add(el('section','','card test-register'),el('p','RAZORPAY TEST MODE','kicker'),el('h2',kind==='orders'?'Test checkouts':'Razorpay test payments'),el('p','Captured test payments only. No live charges or deliveries. These are not Zoho invoices.','dim'));
  const results=el('div'),note=el('p','','dim');note.setAttribute('role','status');
+ const tooltip=el('div','','test-register-tip');tooltip.setAttribute('popover','manual');tooltip.setAttribute('aria-hidden','true');
+ results.addEventListener('scroll',()=>{if(typeof tooltip.hidePopover==='function'&&tooltip.matches(':popover-open'))tooltip.hidePopover()},true);
  const refresh=btn('Refresh test payments',load,'nivi-refresh');
  const labels={not_applicable:'Test capture only',review_required:'Needs Zoho review',confirmed:'Reconciled in test Zoho'};
  const stages={before_customer:'Customer sync',before_sales_order:'Sales order creation',sales_order_response:'Sales order verification',
@@ -401,16 +438,21 @@ function testPaymentRegister(kind='invoices'){
    }
    note.textContent=data.limited?'Showing captures from the latest 100 test checkout attempts.':'';
    const items=[...data.items].sort((a,b)=>Number(b.status==='review_required')-Number(a.status==='review_required'));
-   const rows=items.map(i=>[when(i.date),i.paymentId,i.orderId,currency(i.amount/100),pill(i.invoiceState==='draft'?'Draft invoice created':labels[i.status]??'Unknown'),
-    [i.salesOrderId&&'SO '+i.salesOrderId,i.invoiceId&&(i.invoiceNumber||'Invoice '+i.invoiceId)].filter(Boolean).join(' / ')||'None confirmed',
-    [stages[i.automationStage],i.status==='confirmed'&&alerts[i.ownerAlert]].filter(Boolean).join(' · ')||'—']);
+   const rows=items.map(i=>{
+    const references=[i.salesOrderId&&'SO '+i.salesOrderId,i.invoiceId&&(i.invoiceNumber||'Invoice '+i.invoiceId)].filter(Boolean).join(' / ');
+    const log=[stages[i.automationStage],i.status==='confirmed'&&alerts[i.ownerAlert]].filter(Boolean).join(' · ');
+    return [when(i.date),paymentCopyCell(i.paymentId,'test payment ID',tooltip),paymentCopyCell(i.orderId,'Razorpay order ID',tooltip),
+     currency(i.amount/100),pill(i.invoiceState==='draft'?'Draft invoice created':labels[i.status]??'Unknown'),
+     references?paymentCopyCell(references,'Zoho references',tooltip):'None confirmed',paymentCopyCell(log,'automation log',tooltip)];
+   });
+   if(typeof tooltip.hidePopover==='function'&&tooltip.matches(':popover-open'))tooltip.hidePopover();
    results.replaceChildren();
    if(items.some(i=>i.status==='review_required'))results.append(el('p','Check the payment reference in Razorpay and the isolated Zoho Books organisation before trying again. Do not charge a second time.','notice'));
    results.append(table(['Date','Test payment','Razorpay order','Amount','Zoho status','Zoho references','Automation log'],rows));
   }catch{if(results.isConnected)note.textContent='Test payments could not be loaded. Try refreshing.'}
   finally{refresh.disabled=false}
  }
- panel.append(refresh,note,results);parent.append(panel);load();
+ panel.append(refresh,note,results,tooltip);parent.append(panel);load();
 }
 function invoiceView(){
  parent.append(...heading('Invoices',mode==='demo'?'Sample invoice register. These are not tax invoices.':'Review balances and download official Zoho Books PDFs.'));
