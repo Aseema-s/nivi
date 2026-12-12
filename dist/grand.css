@@ -979,3 +979,157 @@ body[data-nivi-page] .collection .card-media .image-button:focus-visible {
   outline: 2px solid var(--grand-wine);
   outline-offset: 2px;
 }
+
+/* Staff records and styling tools use their own compact surfaces. */
+body.nivi-admin .test-register .tablewrap { overflow-x: auto; }
+body.nivi-admin .test-register td .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  max-width: none;
+  padding: .32rem .57rem;
+  border: 1px solid #b88b91;
+  border-radius: .46rem;
+  background: #f8e6e8;
+  color: #6b2c43;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+body.nivi-admin .test-register td .pill::before {
+  content: "";
+  flex: 0 0 .36rem;
+  height: .36rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+body.nivi-admin .nivi-pallu-hero {
+  min-height: clamp(11rem, 21vw, 15.5rem);
+  color: #fff6ea;
+  border-color: #ba9165;
+  border-radius: 1.25rem;
+  background: #361b26;
+  box-shadow: 0 16px 35px #3c152137, inset 0 1px #f1d5af4d;
+}
+body.nivi-admin .nivi-pallu-hero::before {
+  inset: 0;
+  background: url("photos/nivi-staff-weave.webp") right 53% / cover no-repeat;
+  opacity: .85;
+  transform: none;
+  animation: none;
+}
+body.nivi-admin .nivi-pallu-hero::after {
+  background: linear-gradient(90deg, #321622 0%, #381b28e8 36%, #3b1e2c66 77%, #3b1e2c1c);
+}
+body.nivi-admin .nivi-pallu-hero .kicker { color: #efcf9e; }
+body.nivi-admin .nivi-pallu-hero h1 { color: #fff6ed; }
+body.nivi-admin .nivi-pallu-hero .intro { color: #f6e3d9; max-width: 45ch; }
+
+body[data-nivi-page="match"] > main {
+  background: var(--grand-paisley) center / 9rem, var(--atelier-wash);
+}
+body[data-nivi-page="match"] > main::before { opacity: .07; }
+body[data-nivi-page="match"] .stylist {
+  background: transparent;
+  gap: clamp(1.35rem, 4vw, 3.5rem);
+  align-items: start;
+}
+body[data-nivi-page="match"] .stylist-intro .eyebrow { color: var(--grand-wine); }
+body[data-nivi-page="match"] .stylist .privacy-note {
+  border-left-color: #a87576;
+  color: #62413f;
+}
+body[data-nivi-page="match"] #stylistForm {
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 2.35rem);
+  border: 1px solid #bf9295;
+  border-radius: 1.35rem;
+  background: linear-gradient(135deg, #fffaf6eb, #f9e6dedf);
+}
+body[data-nivi-page="match"] #stylistForm .stylist-fields { gap: .8rem 1rem; }
+body[data-nivi-page="match"] #stylistForm .stylist-fields label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  color: #533039;
+  font-size: .86rem;
+  font-weight: 700;
+}
+body[data-nivi-page="match"] #stylistForm select,
+body[data-nivi-page="match"] #stylistForm #outfitPhoto {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  color: #46222c;
+  background-color: #fff9f4;
+  border: 1px solid #b38a92;
+  border-radius: .75rem;
+}
+body[data-nivi-page="match"] #stylistForm select {
+  appearance: auto;
+  padding-inline: .82rem;
+  background-image: none;
+}
+body[data-nivi-page="match"] #stylistForm select:hover { border-color: var(--grand-wine); }
+body[data-nivi-page="match"] #stylistForm select option { background: #fff9f4; color: #46222c; }
+body[data-nivi-page="match"] #stylistForm .upload-box {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: .65rem .8rem;
+  padding: clamp(.8rem, 2vw, 1.2rem);
+  background: linear-gradient(140deg,#f9ece7,#f3e0e3);
+  border: 1px dashed #ad7688;
+  border-radius: 1rem;
+}
+body[data-nivi-page="match"] #stylistForm .upload-box:is(:focus-within,:hover) {
+  border-color: var(--grand-wine);
+  background: #f4e2e5;
+}
+body[data-nivi-page="match"] #stylistForm .upload-icon {
+  color: var(--grand-wine);
+  background: #eed7dc;
+}
+body[data-nivi-page="match"] #stylistForm .upload-box small { color: #684c4f; }
+body[data-nivi-page="match"] #stylistForm #outfitPhoto {
+  padding: .28rem .48rem;
+  font-size: .77rem;
+}
+body[data-nivi-page="match"] #stylistForm #outfitPhoto::file-selector-button {
+  margin-right: .55rem;
+  padding: .4rem .65rem;
+  border: 1px solid #b58a97;
+  border-radius: .5rem;
+  background: #f5e5e8;
+  color: #622b40;
+  font: 700 .76rem var(--atelier-font);
+  cursor: pointer;
+}
+body[data-nivi-page="match"] #stylistForm #checkPhoto {
+  min-height: 2.95rem;
+  padding: .72rem 1.2rem;
+  border: 1px solid #60273b;
+  background: var(--grand-wine);
+  color: #fff7ee;
+  font-weight: 700;
+}
+body[data-nivi-page="match"] #stylistForm #checkPhoto:not(:disabled):hover { background: #572036; }
+body[data-nivi-page="match"] #stylistForm #checkPhoto:disabled {
+  background: #795661;
+  border-color: #795661;
+}
+body[data-nivi-page="match"] #stylistForm :is(select,#outfitPhoto,#checkPhoto):focus-visible {
+  outline: 2px solid var(--grand-wine);
+  outline-offset: 2px;
+}
+body[data-nivi-page="match"] #stylistForm #photoStatus:empty { display: none; }
+body[data-nivi-page="match"] #stylistForm #photoStatus {
+  margin-top: .7rem;
+  min-height: 0;
+  color: #542c3a;
+}
+body[data-nivi-page="match"] #stylistForm #photoStatus[data-warning="true"] { color: #8b3433; }
+@media (max-width: 540px) {
+  body[data-nivi-page="match"] #stylistForm .stylist-fields { grid-template-columns: minmax(0,1fr); }
+  body[data-nivi-page="match"] #stylistForm #checkPhoto { width: 100%; }
+}
