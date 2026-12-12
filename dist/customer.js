@@ -181,6 +181,28 @@
   }
   row.append(box);
  }
+ function addOrderLayouts(content){
+  const options=[['gallery','Royal Gallery'],['editorial','Editorial Split'],['certificate','Silk Certificate']];
+  const wrapper=el('div','','nivi-orders-layout'), group=el('div');
+  group.setAttribute('role','group');group.setAttribute('aria-label','Order card style');
+  let active='gallery';
+  try{
+   const stored=localStorage.getItem('nivi:order-card-style');
+   if(options.some(([key])=>key===stored))active=stored;
+  }catch{}
+  const controls=options.map(([key,label])=>mk(label,()=>{
+   select(key);
+   try{localStorage.setItem('nivi:order-card-style',key)}catch{}
+  }));
+  function select(key){
+   content.dataset.layout=key;
+   controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(options[i][0]===key)));
+  }
+  group.append(...controls);
+  wrapper.append(el('span','Card style'),group);
+  content.prepend(wrapper);
+  select(active);
+ }
  async function showOrders(){
   const body=modal('My orders','Your order history.'),marker=orderLoading();
   body.classList.add('nivi-orders-content');body.append(marker);
@@ -188,9 +210,17 @@
    const data=await api('customer/orders');
    if(!customer)try{customer=await api('customer/session')}catch{}
    if(!marker.isConnected)return;
-   updateOrderHint(marker,data.items.length||data.pending?.length?'Orders placed from this browser.':'No test orders yet.');
+   const count=data.items.length+(data.pending?.length||0);
+   if(count){
+    const subtitle=body.previousElementSibling?.querySelector('p:last-child');
+    if(subtitle)subtitle.textContent='Orders placed from this browser · '+count+(count===1?' order':' orders');
+    marker.hidden=true;
+    if(data.items.length)addOrderLayouts(body);
+   }else updateOrderHint(marker,'No test orders yet.');
    for(const o of data.items){
-    const row=el('article','','order-history-row');row.append(el('strong',o.booksOrderNumber||o.orderId),el('p',new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(o.amount/100)+' · '+o.date),el('p',o.booksSync==='not_applicable'?'Razorpay test payment. No Zoho record was created.':o.booksSync==='confirmed'?(o.invoiceState==='draft'?'Zoho Books draft invoice '+o.invoiceNumber:'Test payment recorded in Zoho.'):'Test payment captured. Zoho reconciliation needs review.'));appendDelivery(row,o);
+    const row=el('article','','order-history-row'),summary=el('div','','nivi-order-summary');
+    summary.append(el('strong',o.booksOrderNumber||o.orderId),el('span',new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(o.amount/100)+' · '+o.date));
+    row.append(summary,el('p',o.booksSync==='not_applicable'?'Razorpay test payment. No Zoho record was created.':o.booksSync==='confirmed'?(o.invoiceState==='draft'?'Zoho Books draft invoice '+o.invoiceNumber:'Test payment recorded in Zoho.'):'Test payment captured. Zoho reconciliation needs review.'));appendDelivery(row,o);
     if(Array.isArray(o.items)&&o.items.length){
      const list=el('ul','','nivi-receipt-lines');
      for(const p of o.items){

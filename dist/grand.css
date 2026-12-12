@@ -2,6 +2,8 @@
 
 /* NiVi Grand preview. Loaded after the shared storefront and staff styles. */
 :root {
+  --nivi-orders-filigree: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B59024' stroke-width='0.9' stroke-opacity='0.26'%3E%3Cpath d='M60 14 C78 14 92 29 92 48 C92 72 68 95 60 106 C52 95 28 72 28 48 C28 29 42 14 60 14 Z'/%3E%3Cpath d='M60 26 C71 26 80 35 80 47 C80 62 65 78 60 85 C55 78 40 62 40 47 C40 35 49 26 60 26 Z'/%3E%3Ccircle cx='60' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  --nivi-header-filigree: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.95' stroke-opacity='0.36'%3E%3Cpath d='M70 16 C92 16 108 34 108 56 C108 84 80 110 70 124 C60 110 32 84 32 56 C32 34 48 16 70 16 Z'/%3E%3Cpath d='M70 30 C84 30 94 41 94 55 C94 73 76 91 70 100 C64 91 46 73 46 55 C46 41 56 30 70 30 Z'/%3E%3Ccircle cx='70' cy='56' r='7'/%3E%3Cpath d='M12 12 L26 26 M128 12 L114 26 M12 128 L26 114 M128 128 L114 114'/%3E%3C/g%3E%3C/svg%3E");
   --grand-night: #2a0f09;
   --grand-deep: #421910;
   --grand-pine: #42523a;
@@ -1296,3 +1298,233 @@ body.nivi-admin .test-register .test-register-tip {
   overflow-wrap: anywhere;
   pointer-events: none;
 }
+/* Floating saree arches from the supplied NiVi header reference. */
+body[data-nivi-page] > header {
+  isolation: isolate;
+  padding-block: clamp(.65rem, 1.8vw, 1.45rem);
+  background: radial-gradient(ellipse at 23% 57%, #a66b4773, transparent 55%),
+              radial-gradient(ellipse at 82% 43%, #b28a486b, transparent 54%),
+              #371a16;
+  border-bottom: 1px solid #c59a5b77;
+}
+.nivi-header-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--nivi-header-filigree) 50% 49% / 8.75rem;
+}
+.nivi-header-art span {
+  position: absolute;
+  width: clamp(4.5rem, 12vw, 10rem);
+  aspect-ratio: 4 / 5;
+  border: 1px solid #d4af378c;
+  border-radius: 48% 48% .8rem .8rem / 31% 31% .8rem .8rem;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 13px 32px #1f0a0977;
+  opacity: .31;
+  animation: nivi-header-float 12s ease-in-out infinite alternate;
+}
+.nivi-header-art span:nth-child(1) { top: -2.1rem; left: 3%; background-image: url("photos/nivi-header-crimson.webp"); }
+.nivi-header-art span:nth-child(2) { bottom: -3.2rem; left: 24%; background-image: url("photos/nivi-header-emerald.webp"); animation-direction: alternate-reverse; }
+.nivi-header-art span:nth-child(3) { top: -2.45rem; left: 54%; background-image: url("photos/nivi-header-bronze.webp"); animation-delay: -4s; }
+.nivi-header-art span:nth-child(4) { bottom: -2.7rem; right: 5%; background-image: url("photos/nivi-header-zari.webp"); animation-direction: alternate-reverse; }
+@keyframes nivi-header-float { from { transform: translateY(-.25rem) } to { transform: translateY(.25rem) } }
+body[data-nivi-page] > header .bar {
+  background: linear-gradient(135deg, #fcefe0db, #f7e2cec7 50%, #fcf1e2db);
+  border-color: #d4af37ad;
+  box-shadow: 0 18px 42px -12px #1c090559, inset 0 1px #ffffffe6;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+body[data-nivi-page] > header .bar::after { content: none; }
+body[data-nivi-page] > header .bar .nivi-header-search { background: #fff9efaa; }
+@media (max-width: 640px) {
+  body[data-nivi-page] > header { padding-block: .4rem; }
+  .nivi-header-art span:nth-child(1), .nivi-header-art span:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nivi-header-art span { animation: none; } }
+
+/* Light sandstone order shell and the three display styles from the reference. */
+body[data-nivi-page] #panel:has(.nivi-orders-content) {
+  width: min(calc(100% - 1.25rem), 48rem);
+  border-color: #bc945f;
+  border-radius: 1.45rem;
+  background: linear-gradient(155deg,#fffcf8ef,#fdf1e8e0);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 24px 60px -15px #2a0f0963, inset 0 1px #fff;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content)::backdrop {
+  background: #51312285;
+  backdrop-filter: blur(5px);
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner {
+  background: linear-gradient(120deg,#f9e1d3,#fff7ec 53%,#f4e5c7);
+  border-bottom-color: #d9ba8e;
+  padding-bottom: clamp(.95rem,2.5vw,1.55rem);
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner::before {
+  opacity: .08;
+  background: var(--atelier-silk) right 48% / cover;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner::after {
+  background: var(--nivi-orders-filigree) right center / 8.5rem;
+  opacity: .5;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-bottom: .65rem;
+  padding: .28rem .6rem;
+  border: 1px solid #d9b889;
+  border-radius: 999px;
+  background: #fffaf1ba;
+  color: #713e2e;
+  font-size: .64rem;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner .eyebrow::before {
+  content: "";
+  width: .34rem;
+  height: .34rem;
+  border-radius: 50%;
+  background: #9e4831;
+}
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner h2 { color: #48251c; }
+body[data-nivi-page] #panel:has(.nivi-orders-content) .nivi-account-banner p:last-of-type { color: #734335; }
+body[data-nivi-page] #panel:has(.nivi-orders-content) #close { background: #fffaf2; color: #66362b; }
+body[data-nivi-page] #panel .nivi-orders-content {
+  background: var(--nivi-orders-filigree) center / 8.5rem,
+              radial-gradient(ellipse at 90% 14%,#f3c89f55,transparent 56%), #fbefe3;
+}
+body[data-nivi-page] #panel .nivi-orders-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .8rem;
+  padding-block: .85rem;
+  border-bottom: 1px solid #dbbf9b;
+  margin-bottom: 1rem;
+}
+.nivi-orders-layout > span {
+  font-size: .69rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #67412f;
+}
+body[data-nivi-page] #panel .nivi-orders-layout > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .22rem;
+  padding: .25rem;
+  border: 1px solid #cfac80;
+  border-radius: .85rem;
+  background: #fffaf3;
+}
+body[data-nivi-page] #panel .nivi-orders-layout button {
+  margin: 0;
+  padding: .35rem .58rem;
+  border: 1px solid transparent;
+  border-radius: .62rem;
+  background: transparent;
+  color: #664033;
+  font-size: .72rem;
+  font-weight: 700;
+}
+body[data-nivi-page] #panel .nivi-orders-layout button:hover { background: #f6e4d6; }
+body[data-nivi-page] #panel .nivi-orders-layout button[aria-pressed="true"] {
+  background: #55292a;
+  color: #fff5e9;
+}
+body[data-nivi-page] #panel .nivi-orders-content .order-history-row {
+  background: linear-gradient(145deg,#ffffffdf,#fdeee6c7);
+  backdrop-filter: blur(16px) saturate(155%);
+  border-color: #d4b386;
+  border-radius: 1.2rem;
+}
+.nivi-order-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .32rem .75rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid #dfc5a9;
+}
+.nivi-order-summary strong {
+  color: #542731;
+  font: 700 1.05rem/1.2 "Cinzel Decorative", Georgia, serif;
+}
+.nivi-order-summary span { color: #704232; font-size: .83rem; }
+body[data-nivi-page] .nivi-orders-content .nivi-receipt-lines img {
+  width: 3.2rem;
+  height: 3.65rem;
+  object-fit: contain;
+  background: #fff9f1;
+  border: 1px solid #d5ad77;
+  border-radius: 44% 44% .4rem .4rem / 29% 29% .4rem .4rem;
+}
+body[data-nivi-page] .nivi-orders-content .nivi-receipt-lines li { margin-top: .4rem; }
+body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .order-history-row:has(.nivi-receipt-lines) {
+  display: grid;
+  grid-template-columns: minmax(7rem, .65fr) minmax(0, 1.65fr);
+  column-gap: 1rem;
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .order-history-row:has(.nivi-receipt-lines) > :not(.nivi-receipt-lines) { grid-column: 2; }
+body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .nivi-receipt-lines {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .nivi-receipt-lines li {
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  text-align: center;
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .nivi-receipt-lines img { width: 5.5rem; height: 6.8rem; }
+body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .nivi-order-progress li:not([aria-current]) {
+  border-color: transparent;
+  background: transparent;
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="certificate"] .order-history-row {
+  box-shadow: inset 0 0 0 4px #fdf5e9, inset 0 0 0 5px #ddc19c, var(--atelier-shadow);
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="certificate"] .nivi-order-progress {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: .25rem;
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="certificate"] .nivi-order-progress li {
+  padding: .42rem .1rem .1rem;
+  border: 0;
+  border-top: 3px solid #d9c2a8;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+}
+body[data-nivi-page] .nivi-orders-content[data-layout="certificate"] .nivi-order-progress li[data-complete] { border-color: #be8d55; }
+body[data-nivi-page] .nivi-orders-content[data-layout="certificate"] .nivi-order-progress li[aria-current="step"] {
+  border-color: var(--grand-wine);
+  color: var(--grand-wine);
+}
+@media (max-width: 520px) {
+  body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .order-history-row:has(.nivi-receipt-lines) {
+    grid-template-columns: minmax(4rem,.55fr) minmax(0,1.5fr);
+    column-gap: .65rem;
+  }
+  body[data-nivi-page] .nivi-orders-content[data-layout="editorial"] .nivi-receipt-lines img { width: 4rem; height: 5rem; }
+  body[data-nivi-page] .nivi-orders-content[data-layout="certificate"] .nivi-order-progress { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+body.nivi-admin .admin-masthead {
+  isolation: isolate;
+  background: linear-gradient(100deg,#321710,#5a2a21 62%,#391a17);
+}
+body.nivi-admin .admin-masthead .nivi-header-art span { opacity: .19; }
