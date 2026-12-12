@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
 /* NiVi Grand preview. Loaded after the shared storefront and staff styles. */
 :root {
   --grand-night: #2a0f09;
@@ -801,4 +803,179 @@ body[data-nivi-page] :is(.grand-path,.nivi-fabric,.nivi-pick,.hero-actions a):fo
 @media (prefers-reduced-motion: reduce) {
   body[data-nivi-page="index"] .grand-hero .hero-media img { animation: none; }
   .grand-path:hover span { transform: none; }
+}
+/* Shared NiVi atelier surfaces. Existing page and workflow markup supplies the controls. */
+:root {
+  --grand-display: "Cormorant Garamond", Georgia, serif;
+  --atelier-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --atelier-silk: url("photos/nivi-atelier-silk.webp");
+  --atelier-wash: radial-gradient(ellipse at 9% 11%, #fac7a966, transparent 49%),
+                 radial-gradient(ellipse at 91% 42%, #edce8554, transparent 52%), #faf2e6;
+  --atelier-bronze: linear-gradient(140deg, #4d221bef, #6b3429d9 65%, #7d3d2bd9);
+  --atelier-glass: linear-gradient(145deg, #fffaf1eb, #f8e5d7cf);
+  --atelier-gold-edge: #b4804799;
+  --atelier-shadow: 0 17px 40px -22px #743e37a3, inset 0 1px #fff7e8;
+}
+
+body[data-nivi-page], body.nivi-admin { font-family: var(--atelier-font); }
+body[data-nivi-page] .bar .brand,
+body[data-nivi-page] .boutique-footer .wordmark,
+body.nivi-admin .identity > span {
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-weight: 700;
+}
+body[data-nivi-page] .bar .brand {
+  font-size: clamp(1.55rem, 3.2vw, 2.65rem);
+  letter-spacing: -.035em;
+}
+body[data-nivi-page] .bar {
+  background: linear-gradient(115deg, #fff8ebed, #f5d2bddf 63%, #fae9c8ed);
+  border-color: var(--atelier-gold-edge);
+}
+body[data-nivi-page] > main,
+body.nivi-admin .workspace {
+  position: relative;
+  isolation: isolate;
+  background: var(--grand-paisley) center / 8.5rem, var(--atelier-wash);
+}
+body[data-nivi-page] > main::before,
+body.nivi-admin .workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--atelier-silk) center top / max(64rem, 100%) auto repeat-y;
+  opacity: .10;
+  pointer-events: none;
+}
+body[data-nivi-page="index"] > main,
+body[data-nivi-page="collections"] > main {
+  background: var(--grand-paisley) center / 8.5rem, var(--atelier-wash);
+}
+body[data-nivi-page="index"] .grand-hero .hero-copy,
+body[data-nivi-page="story"] .nivi-about-story,
+body.nivi-admin .signin .signin-card {
+  background: var(--atelier-bronze);
+  border-color: var(--atelier-gold-edge);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: 0 24px 65px #2c100b6b, inset 0 1px #f7d29d51;
+}
+body[data-nivi-page="index"] .grand-hero .hero-media::after {
+  background: linear-gradient(90deg, #2a0f09d8, #2a0f0960 47%, #42191017),
+              radial-gradient(ellipse at 83% 32%, #f5bea239, transparent 60%);
+}
+body[data-nivi-page="index"] .nivi-picks {
+  background: radial-gradient(ellipse at 78% 25%, #f4c88e55, transparent 56%), #fef0db63;
+}
+body[data-nivi-page="index"] .grand-path {
+  background: var(--grand-paisley) center / 8rem, linear-gradient(125deg, #722b43, #4c1e31);
+}
+body[data-nivi-page="index"] .grand-path:nth-child(2) {
+  background: var(--grand-paisley) center / 8rem, linear-gradient(125deg, #6d3c34, #48231f);
+}
+body[data-nivi-page="index"] .nivi-fabric,
+body[data-nivi-page="index"] .nivi-pick,
+body[data-nivi-page] :is(.collection .controls, .collection .card, .look, #stylistForm, .payment-card, #panel),
+body.nivi-admin :is(.view .card, .stat, .tablewrap, #detail) {
+  background: var(--atelier-glass);
+  border-color: var(--atelier-gold-edge);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: var(--atelier-shadow);
+}
+body[data-nivi-page="index"] .nivi-pick {
+  box-shadow: 0 7px 0 -2px var(--pick-back), 0 14px 0 -5px var(--pick-back-deep), var(--atelier-shadow);
+}
+body[data-nivi-page="index"] :is(.nivi-fabric img,.nivi-pick img),
+body[data-nivi-page] .collection .card-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  background: #fff9ef;
+  transform: none;
+}
+body[data-nivi-page="index"] :is(.nivi-fabric img,.nivi-pick img) {
+  border: 1px solid var(--atelier-gold-edge);
+  border-radius: .8rem;
+}
+body[data-nivi-page="index"] .nivi-fabric { padding: clamp(.4rem,.9vw,.75rem); }
+body[data-nivi-page="index"] .nivi-fabric-caption { border-radius: 0 0 .7rem .7rem; }
+body[data-nivi-page] .collection .card-media,
+body[data-nivi-page="index"] .nivi-fabric-caption {
+  background: var(--grand-paisley) center / 6.5rem, linear-gradient(145deg, #fbebd7c9, #f5deced9);
+}
+body[data-nivi-page] .collection .card-media .image-button {
+  display: block;
+  border: 1px solid var(--atelier-gold-edge);
+  border-radius: .9rem;
+  overflow: hidden;
+}
+body[data-nivi-page] .collection .card h3 {
+  font-family: var(--grand-display);
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  font-weight: 600;
+}
+body[data-nivi-page] .stylist {
+  background: radial-gradient(ellipse at 12% 0%, #f4ccad65, transparent 60%), #fff2e34d;
+}
+body[data-nivi-page] .stylist .upload-box { background: #f6e1d5c7; }
+body[data-nivi-page] :is(#stylist-title,.nivi-product-info h1,.bag-page h1,.bag-page h2,.checkout-draft h2) {
+  font-family: var(--grand-display);
+}
+body[data-nivi-page] :is(.gallery-stage,.bag-page .bag-row,.checkout-draft, .nivi-product-description) {
+  border: 1px solid var(--atelier-gold-edge);
+  border-radius: .9rem;
+  background: var(--atelier-glass);
+}
+body[data-nivi-page] .bag-page .bag-row { padding-inline: .85rem; }
+body[data-nivi-page] #panel::backdrop,
+body.nivi-admin #detail::backdrop { background: #32180ed1; }
+body[data-nivi-page] .boutique-footer,
+body.nivi-admin :is(.admin-masthead,.sidebar) {
+  background: var(--grand-paisley) center / 8.5rem, linear-gradient(110deg,#32170f,#592b22);
+  border-color: var(--atelier-gold-edge);
+}
+body[data-nivi-page] .boutique-footer::before {
+  background-image: var(--atelier-silk);
+  opacity: .12;
+}
+body.nivi-admin .signin {
+  background: var(--grand-paisley) center / 8.5rem, linear-gradient(105deg,#26110e,#673222);
+}
+body.nivi-admin .signin::before {
+  background-image: var(--atelier-silk);
+  opacity: .29;
+}
+body.nivi-admin .signin .signin-card h1,
+body.nivi-admin .view :is(h1,h2),
+body.nivi-admin #detail :is(h2,h3) {
+  font-family: var(--grand-display);
+}
+body.nivi-admin .main > .top {
+  background: var(--atelier-glass);
+  border-color: var(--atelier-gold-edge);
+}
+body.nivi-admin .admin-masthead nav a[aria-current="page"] {
+  background: #eac48b30;
+  border-color: #eac48b91;
+  color: #fff2d8;
+}
+body.nivi-admin .tablewrap th {
+  background: #f3dfca;
+  color: #582f26;
+}
+body.nivi-admin .tablewrap tbody tr:hover { background: #f8e7d9; }
+body.nivi-admin :is(.workspace,dialog) button.solid {
+  background: var(--grand-wine);
+  border-color: var(--grand-wine);
+  color: #fff5eb;
+}
+body.nivi-admin :is(.workspace,dialog) button.solid:not(:disabled):hover {
+  background: #592035;
+}
+body[data-nivi-page] .collection .card-media .image-button:focus-visible {
+  outline: 2px solid var(--grand-wine);
+  outline-offset: 2px;
 }
