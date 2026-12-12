@@ -40,7 +40,9 @@ body[data-nivi-page] { display: flex; flex-direction: column; min-height: 100vh;
 body[data-nivi-page] > main { flex: 1; }
 body[data-nivi-page] > header {
   padding-block: .55rem;
-  background: #2a0f09;
+  background:
+    linear-gradient(100deg, #301821d9, #4f273175 62%, #2e1722bf),
+    #42232c url("photos/nivi-staff-weave.webp") center 47% / cover no-repeat;
 }
 body[data-nivi-page] .bar {
   width: var(--grand-frame);
@@ -829,8 +831,25 @@ body[data-nivi-page] .bar .brand {
   letter-spacing: -.035em;
 }
 body[data-nivi-page] .bar {
-  background: linear-gradient(115deg, #fff8ebed, #f5d2bddf 63%, #fae9c8ed);
-  border-color: var(--atelier-gold-edge);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(110deg, #fff6e8ed 4%, #ffeddfdc 43%, #f6d2bdca 76%, #fbe9c9eb);
+  border-color: #d8b07ebf;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px #fffdf3e6, inset 0 -1px #b8855c45, 0 9px 26px #2e14245c;
+}
+body[data-nivi-page] .bar::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url("photos/nivi-staff-weave.webp") center 47% / cover no-repeat;
+  opacity: .12;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, #000, #0003 27%, #0003 57%, #000 91%);
 }
 body[data-nivi-page] > main,
 body.nivi-admin .workspace {
